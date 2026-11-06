@@ -1,0 +1,8 @@
+extends: qwen3_4b_instruct_math7500_base.yaml
+
+run:
+  name: qwen3_4b_instruct_2507_math7500_grpo_kl_sync_4node_a8_r24_b64_g16_v1
+  root: ${STORAGE_ROOT}/runs/qwen3_4b_instruct_2507_math7500_grpo_kl_sync_4node_a8_r24_b64_g16_v1
+
+objective:
+  kind: grpo

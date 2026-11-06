@@ -1,0 +1,21 @@
+extends: qwen3_1p7b_smoke_base.yaml
+
+run:
+  name: qwen3_1p7b_grpo_kl_sync_2node_container_v3_te
+  root: ${STORAGE_ROOT}/runs/smoke/qwen3_1p7b_grpo_kl_sync_2node_container_v3_te
+
+runtime:
+  nodes: 2
+  gpus_per_node: 1
+  cpus_per_node: 16
+  memory: 192G
+
+topology:
+  actor_nodes: 1
+  actor_gpus_per_node: 1
+  rollout_nodes: 1
+  rollout_gpus_per_node: 1
+  rollout_gpus: 1
+
+objective:
+  kind: grpo

@@ -1,0 +1,30 @@
+{
+  "math7500": [
+    {
+      "starting_family": "iterative_offline_wrong_only_udrl",
+      "starting_checkpoint_iteration": 139,
+      "selection": "final completed checkpoint",
+      "grpo_epochs": 10,
+      "grpo_global_batch_size": 256,
+      "questions_per_rollout": 64,
+      "samples_per_question": 16,
+      "optimizer_steps_per_rollout": 4,
+      "reference_policy": "same UDRL starting checkpoint",
+      "optimizer_initialization": "fresh; initialize actor weights through the reference fallback"
+    },
+    {
+      "starting_family": "online_wrong_only_udrl_global_batch_2048",
+      "starting_checkpoint_iteration": 117,
+      "starting_epoch": 2,
+      "selection": "selected using MATH500 test pass@1; comparison is selection-biased",
+      "grpo_epochs": 10,
+      "grpo_global_batch_size": 256,
+      "questions_per_rollout": 64,
+      "samples_per_question": 16,
+      "optimizer_steps_per_rollout": 4,
+      "reference_policy": "same UDRL starting checkpoint",
+      "optimizer_initialization": "fresh; initialize actor weights through the reference fallback"
+    }
+  ],
+  "note": "Model weights are external artifacts. See docs/EXPERIMENTS.md and the README warm-start commands; a bare iter_ directory is not a checkpoint-root view."
+}

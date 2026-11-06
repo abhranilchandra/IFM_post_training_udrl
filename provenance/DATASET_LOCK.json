@@ -1,0 +1,30 @@
+[
+  {
+    "name": "math7500_train",
+    "file": "math7500_train.jsonl",
+    "sha256": "34c08c2b3634bd8eddd712e2689ea887df563c14d7e6ef64d53cfbe9352d092c",
+    "rows": 7500,
+    "bytes": 6758761
+  },
+  {
+    "name": "math500_test",
+    "file": "math500_test.jsonl",
+    "sha256": "200806fb17234213e909649c09a14ce01ef836b32d3bcb1a261fcf96cda4470f",
+    "rows": 500,
+    "bytes": 442443
+  },
+  {
+    "name": "omnimath_train_4000",
+    "file": "omnimath_train_4000.jsonl",
+    "sha256": "bcfb1da8288df57af823a87df81d20215617a1086cfc3773a8bc7c3b7001bf66",
+    "rows": 4000,
+    "bytes": 7922820
+  },
+  {
+    "name": "omnimath_test_396",
+    "file": "omnimath_test_396.jsonl",
+    "sha256": "03f864fde640ab58c6f4152c0e3a02e1d29918bfd3fecfa294fda1e4b27b3361",
+    "rows": 396,
+    "bytes": 796721
+  }
+]

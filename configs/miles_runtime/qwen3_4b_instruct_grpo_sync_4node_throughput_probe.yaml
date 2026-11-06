@@ -1,0 +1,16 @@
+extends: qwen3_4b_instruct_grpo_sync_4node.yaml
+
+run:
+  name: qwen3_4b_instruct_2507_grpo_4node_throughput_probe
+  root: ${STORAGE_ROOT}/runs/benchmarks/qwen3_4b_instruct_2507_grpo_4node_throughput_probe
+
+data:
+  limit: 576
+
+training:
+  num_epochs: 1
+  num_rollouts: 2
+
+checkpoint:
+  resume: false
+  save_interval: 9999

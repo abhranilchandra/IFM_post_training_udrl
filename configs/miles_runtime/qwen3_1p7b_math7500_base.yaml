@@ -1,0 +1,122 @@
+version: 1
+
+run:
+  name: qwen3_1p7b_math7500_runtime_base
+  root: ${STORAGE_ROOT}/runs/qwen3_1p7b_math7500_runtime_base
+  seed: 42
+
+runtime:
+  execution: container
+  mode: sync
+  nodes: 4
+  gpus_per_node: 8
+  cpus_per_node: 64
+  host_python: ${RUNTIME_PYTHON}
+  python: /usr/bin/python3
+  container_image: ${STORAGE_ROOT}/containers/radixark-miles-cu12-9b8275d6.sqsh
+  container_image_digest: sha256:9b8275d6c676c6cf0d21178601138fdc81a94a46c0fd10fcd7a422521f1544c6
+  container_image_sha256: 51370fdcb969811b15e9f514f97073cdc06d4e76b8794d0e13537c7de541e10a
+  container_mounts:
+    - ${PROJECT_ROOT}:${PROJECT_ROOT}
+    - ${STORAGE_ROOT}:${STORAGE_ROOT}
+    - ${DATA_ROOT}:${DATA_ROOT}
+  container_workdir: ${PROJECT_ROOT}
+  container_readonly: true
+  container_mount_home: false
+  container_entrypoint: false
+  time_limit: "12:00:00"
+
+topology:
+  actor_nodes: auto
+  actor_gpus_per_node: auto
+  rollout_gpus: auto
+  rollout_gpus_per_engine: 1
+  tensor_parallel: 1
+  pipeline_parallel: 1
+  context_parallel: 1
+  weight_transfer: broadcast
+
+model:
+  hf_checkpoint: ${STORAGE_ROOT}/models/Qwen3-1.7B-Base
+  initial_load: ${STORAGE_ROOT}/ifm_miles_runs/checkpoints/qwen3_1p7b_base_torch_dist
+  ref_load: ${STORAGE_ROOT}/ifm_miles_runs/checkpoints/qwen3_1p7b_base_torch_dist
+  model_args_file: ../model_args/qwen3_1.7b_base.sh
+  prompt_mode: base
+  megatron_to_hf_mode: raw
+
+data:
+  train_jsonl: ${DATA_ROOT}/benchmarks/math7500_train.jsonl
+  limit: 7500
+  sample_mode: random
+  seed: 42
+
+training:
+  algorithm: grpo
+  # Miles/Megatron packed dynamic batches require the TE attention implementation.
+  transformer_impl: transformer_engine
+  attention_backend: flash
+  global_batch_size: 256
+  num_steps_per_rollout: 4
+  num_epochs: 10
+  max_seq_length: 4096
+  # Eight max-length samples fit comfortably below the H200 safety cap.
+  max_tokens_per_gpu: 32768
+  log_probs_chunk_size: 512
+  learning_rate: 1.0e-6
+  min_learning_rate: 1.0e-7
+  entropy_coefficient: 0.0
+  observe_training_entropy: false
+  # Match the mentor GRPO+UDRL runs: mean each trajectory before the global batch mean.
+  calculate_per_token_loss: false
+
+rollout:
+  batch_size: 64
+  samples_per_prompt: 16
+  max_response_length: 2048
+  temperature: 1.0
+  top_p: 1.0
+  top_k: -1
+  router_policy: round_robin
+  server_concurrency: 64
+  mem_fraction_static: 0.85
+  max_total_tokens: 262144
+  # Match the per-engine admission cap; larger graph capture wastes startup and memory.
+  max_running_requests: 64
+  cuda_graph: true
+
+objective:
+  kind: grpo
+  kl:
+    enabled: true
+    coefficient: 0.001
+    type: k3
+  udrl:
+    examples: wrong_only
+    min_target_tokens: 32
+    drop_truncated: true
+    mask_wrong_terminal_eos: true
+    lambda_schedule:
+      mode: hold_then_linear
+      start: 0.1
+      end: 0.0
+      hold_epochs: 1
+      anneal_epochs: 2
+
+verification:
+  workers: 16
+  tasks_per_child: 256
+  timeout_seconds: 20
+
+checkpoint:
+  resume: auto
+  save_interval: epoch
+  retain_resumable: 2
+
+logging:
+  wandb: true
+  wandb_mode: online
+  wandb_project: ifm-miles
+  wandb_key_file: ~/.wandb_api_key
+  dump_details: true
+  custom_rollout_jsonl: true
+  gpu_telemetry_interval_seconds: 10

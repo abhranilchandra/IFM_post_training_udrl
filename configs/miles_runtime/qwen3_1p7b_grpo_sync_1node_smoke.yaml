@@ -1,0 +1,8 @@
+extends: qwen3_1p7b_smoke_base.yaml
+
+run:
+  name: qwen3_1p7b_grpo_kl_sync_1node_container_v5_te
+  root: ${STORAGE_ROOT}/runs/smoke/qwen3_1p7b_grpo_kl_sync_1node_container_v5_te
+
+objective:
+  kind: grpo

@@ -1,0 +1,298 @@
+diff --git a/miles/backends/megatron_utils/actor.py b/miles/backends/megatron_utils/actor.py
+index 80e7fd933..33df6df9e 100644
+--- a/miles/backends/megatron_utils/actor.py
++++ b/miles/backends/megatron_utils/actor.py
+@@ -39,7 +39,6 @@ from .parallel import verify_megatron_parallel_state
+ from .replay_utils import get_register_replay_list_func
+ from .update_weight.common import named_params_and_buffers
+ from .update_weight.update_weight_from_distributed.broadcast import UpdateWeightFromDistributed
+-from .update_weight.update_weight_from_distributed.p2p import UpdateWeightP2P
+ from .update_weight.update_weight_from_tensor import UpdateWeightFromTensor
+ 
+ logging.getLogger("megatron").setLevel(logging.WARNING)
+@@ -150,6 +149,8 @@ class MegatronTrainRayActor(TrainRayActor):
+             if self.args.update_weight_transfer_mode == "broadcast":
+                 update_weight_cls = UpdateWeightFromDistributed
+             else:
++                from .update_weight.update_weight_from_distributed.p2p import UpdateWeightP2P
++
+                 update_weight_cls = UpdateWeightP2P
+         self.weight_updater = update_weight_cls(
+             self.args,
+diff --git a/miles/backends/megatron_utils/checkpoint.py b/miles/backends/megatron_utils/checkpoint.py
+index 03a9dd7bb..6568a986a 100644
+--- a/miles/backends/megatron_utils/checkpoint.py
++++ b/miles/backends/megatron_utils/checkpoint.py
+@@ -180,7 +180,7 @@ def _load_checkpoint_hf(ddp_model, optimizer, args, load_path: str):
+     logger.info(f"Load checkpoint from HuggingFace model into Megatron (path={load_path})")
+ 
+     with megatron_bridge_utils.patch_megatron_model(ddp_model):
+-        bridge = AutoBridge.from_hf_pretrained(args.hf_checkpoint, trust_remote_code=True)
++        bridge = AutoBridge.from_hf_pretrained(load_path, trust_remote_code=True)
+         bridge.load_hf_weights(ddp_model)
+ 
+     # Copied from Megatron-core :: load_checkpoint (with simplifications)
+diff --git a/miles/backends/megatron_utils/megatron_to_hf/__init__.py b/miles/backends/megatron_utils/megatron_to_hf/__init__.py
+index 888ade1f9..b16c5eb7f 100644
+--- a/miles/backends/megatron_utils/megatron_to_hf/__init__.py
++++ b/miles/backends/megatron_utils/megatron_to_hf/__init__.py
+@@ -1,6 +1,7 @@
+ from .deepseekv3 import convert_deepseekv3_to_hf
+ from .glm4 import convert_glm4_to_hf
+ from .glm4moe import convert_glm4moe_to_hf
++from .gemma2 import convert_gemma2_to_hf
+ from .llama import convert_llama_to_hf
+ from .mimo import convert_mimo_to_hf
+ from .processors import quantize_params, remove_padding
+@@ -48,6 +49,8 @@ def _convert_to_hf_core(args, model_name, name, param):
+         converted_named_tensors = convert_qwen2_to_hf(args, name, param)
+     elif "llama" in model_name:
+         converted_named_tensors = convert_llama_to_hf(args, name, param)
++    elif "gemma2" in model_name:
++        converted_named_tensors = convert_gemma2_to_hf(args, name, param)
+     elif "mimo" in model_name:
+         converted_named_tensors = convert_mimo_to_hf(args, name, param)
+     else:
+diff --git a/miles/backends/megatron_utils/megatron_to_hf/qwen2.py b/miles/backends/megatron_utils/megatron_to_hf/qwen2.py
+index f7b72935c..03e4938de 100644
+--- a/miles/backends/megatron_utils/megatron_to_hf/qwen2.py
++++ b/miles/backends/megatron_utils/megatron_to_hf/qwen2.py
+@@ -59,8 +59,12 @@ def convert_qwen2_to_hf(args, name, param):
+             return [(f"model.layers.{layer_idx}.mlp.down_proj.weight", param)]
+         elif rest == "self_attention.linear_qkv.layer_norm_weight":
+             return [(f"model.layers.{layer_idx}.input_layernorm.weight", param)]
++        elif rest == "input_layernorm.weight":
++            return [(f"model.layers.{layer_idx}.input_layernorm.weight", param)]
+         elif rest == "mlp.linear_fc1.layer_norm_weight":
+             return [(f"model.layers.{layer_idx}.post_attention_layernorm.weight", param)]
++        elif rest in {"pre_mlp_layernorm.weight", "post_attention_layernorm.weight"}:
++            return [(f"model.layers.{layer_idx}.post_attention_layernorm.weight", param)]
+ 
+         # qk norm
+         elif rest == "self_attention.q_layernorm.weight":
+diff --git a/miles/backends/megatron_utils/model.py b/miles/backends/megatron_utils/model.py
+index e95158bbf..2f550c6ad 100644
+--- a/miles/backends/megatron_utils/model.py
++++ b/miles/backends/megatron_utils/model.py
+@@ -390,6 +390,7 @@ def train_one_step(
+                 "returns",
+                 "rollout_log_probs",
+                 "max_seq_lens",
++                "metadata",
+             ],
+             args.data_pad_size_multiplier,
+             args.qkv_format,
+diff --git a/miles/backends/megatron_utils/model_provider.py b/miles/backends/megatron_utils/model_provider.py
+index 45adc8679..daa236d6d 100644
+--- a/miles/backends/megatron_utils/model_provider.py
++++ b/miles/backends/megatron_utils/model_provider.py
+@@ -98,6 +98,8 @@ def get_model_provider_func(
+         provider.expert_tensor_parallel_size = args.expert_tensor_parallel_size
+         provider.sequence_parallel = args.sequence_parallel
+         provider.context_parallel_size = args.context_parallel_size
++        provider.bf16 = args.bf16
++        provider.fp16 = args.fp16
+         provider.attention_softmax_in_fp32 = args.attention_softmax_in_fp32
+         provider.variable_seq_lengths = args.variable_seq_lengths
+         if hasattr(args, "moe_token_dispatcher_type"):
+@@ -120,7 +122,22 @@ def get_model_provider_func(
+             pg_collection=None,
+         ) -> GPTModel:
+             assert config is None, "miles builds the config from args, so it expects config to be None"
+-            return provider.provide(pre_process=pre_process, post_process=post_process, vp_stage=vp_stage)
++            # Some megatron.bridge providers consult the parallel-state collection
++            # during model construction. Miles receives it from Megatron's
++            # get_model() callback, so forward it when available.
++            if pg_collection is not None:
++                provider._pg_collection = pg_collection
++            model = provider.provide(pre_process=pre_process, post_process=post_process, vp_stage=vp_stage)
++            # Megatron wraps models via get_model_config(model). Some bridge
++            # providers build an internal TransformerConfig that can lose the
++            # precision overrides copied above, even though args.bf16/fp16 are
++            # already correct. Keep the returned module config aligned with
++            # the active Miles args before Megatron applies Float16Module.
++            if hasattr(model, "config"):
++                model.config.bf16 = args.bf16
++                model.config.fp16 = args.fp16
++                model.config.params_dtype = torch.bfloat16 if args.bf16 else torch.float16 if args.fp16 else torch.float32
++            return model
+ 
+         return wrapped_bridge_provider
+ 
+diff --git a/miles/backends/megatron_utils/parallel.py b/miles/backends/megatron_utils/parallel.py
+index fc8333f42..cc1aff0eb 100644
+--- a/miles/backends/megatron_utils/parallel.py
++++ b/miles/backends/megatron_utils/parallel.py
+@@ -1,4 +1,5 @@
+ import logging
++import os
+ from argparse import Namespace
+ from collections.abc import Sequence
+ 
+@@ -68,6 +69,10 @@ def verify_megatron_parallel_state(
+ 
+ 
+ def get_packed_seq_params(batch: dict[str, torch.Tensor], args: Namespace) -> PackedSeqParams:
++    if os.environ.get("IFM_DISABLE_PACKED_SEQ_PARAMS", "0") == "1":
++        return None
++    if getattr(args, "transformer_impl", None) == "local":
++        return None
+     if args.qkv_format == "thd":
+         packed_seq_params = PackedSeqParams(
+             cu_seqlens_q=batch["cu_seqlens"],
+diff --git a/miles/backends/training_utils/log_utils.py b/miles/backends/training_utils/log_utils.py
+index c6ed8b6ff..3d04cb4c9 100644
+--- a/miles/backends/training_utils/log_utils.py
++++ b/miles/backends/training_utils/log_utils.py
+@@ -127,6 +127,8 @@ def log_rollout_data(rollout_id: int, args: Namespace, rollout_data: RolloutBatc
+             # There are the following assumptions:
+             # - Each dp rank has the same number of samples
+             if isinstance(val, (list, tuple)):
++                if not val:
++                    continue
+                 if isinstance(val[0], torch.Tensor):
+                     # NOTE: Here we have to do the clone().detach(), otherwise the tensor will be
+                     # modified in place and will cause problem for the next rollout.
+@@ -150,6 +152,8 @@ def log_rollout_data(rollout_id: int, args: Namespace, rollout_data: RolloutBatc
+                         val = cp_size * sum_of_sample_mean(val) / len(loss_masks)
+                     else:
+                         val = val.mean() * cp_size
++                elif not all(isinstance(item, (int, float, bool)) for item in val):
++                    continue
+                 else:
+                     val = sum(val) / len(val)
+             elif isinstance(val, torch.Tensor):
+diff --git a/miles/ray/rollout.py b/miles/ray/rollout.py
+index 2a75d492b..fcf14c19f 100644
+--- a/miles/ray/rollout.py
++++ b/miles/ray/rollout.py
+@@ -770,6 +770,7 @@ class RolloutManager:
+                 "rollout_routed_experts",
+                 "prompt",
+                 "teacher_log_probs",
++                "metadata",
+             ]:
+                 if key not in data:
+                     continue
+diff --git a/miles/utils/arguments.py b/miles/utils/arguments.py
+index 51df30081..74315912f 100644
+--- a/miles/utils/arguments.py
++++ b/miles/utils/arguments.py
+@@ -1817,6 +1817,12 @@ def miles_validate_args(args):
+     if args.megatron_to_hf_mode == "bridge":
+         if args.load is None:
+             args.load = args.ref_load or args.hf_checkpoint
++        if args.load is not None and not os.path.exists(args.load):
++            from huggingface_hub import snapshot_download
++
++            args.load = snapshot_download(args.load)
++        if args.ref_load is not None and not os.path.exists(args.ref_load) and args.ref_load == args.hf_checkpoint:
++            args.ref_load = args.load
+         args.start_rollout_id = 0
+     else:
+         if (
+diff --git a/miles/utils/dumper_utils.py b/miles/utils/dumper_utils.py
+index 2d1489975..097200192 100644
+--- a/miles/utils/dumper_utils.py
++++ b/miles/utils/dumper_utils.py
+@@ -12,7 +12,41 @@ from typing import Any
+ 
+ import torch
+ import torch.distributed as dist
+-from sglang.srt.debug_utils.dumper import DumperConfig, _get_rank, dumper
++from sglang.srt.debug_utils.dumper import _get_rank, dumper
++
++try:
++    from sglang.srt.debug_utils.dumper import DumperConfig
++except ImportError:
++    @dataclasses.dataclass
++    class DumperConfig:
++        """Compatibility shim for SGLang builds without DumperConfig.
++
++        The IFM online runs keep the dumper disabled. This prevents an optional
++        debug utility from failing Miles import on SGLang versions where the
++        config class was removed or renamed.
++        """
++
++        enable: bool = False
++
++        def __init__(self, **kwargs):
++            self.__dict__.update(kwargs)
++
++        @staticmethod
++        def _kv_pairs_to_dict(raw):
++            if not raw:
++                return {}
++            parsed = {}
++            for item in raw:
++                if "=" not in item:
++                    parsed[item] = True
++                    continue
++                key, value = item.split("=", 1)
++                lowered = value.lower()
++                if lowered in {"true", "false"}:
++                    parsed[key] = lowered == "true"
++                else:
++                    parsed[key] = value
++            return parsed
+ 
+ logger = logging.getLogger(__name__)
+ 
+diff --git a/miles/utils/ppo_utils.py b/miles/utils/ppo_utils.py
+index 18fb2681a..6498b8886 100644
+--- a/miles/utils/ppo_utils.py
++++ b/miles/utils/ppo_utils.py
+@@ -129,7 +129,10 @@ def compute_policy_loss(
+     eps_clip_high: float,
+     eps_clip_c: float | None = None,
+ ):
+-    ratio = (-ppo_kl).exp()
++    # PPO clipping is applied after exponentiation, so an extreme stale-policy
++    # log-ratio can overflow before the clipped branch has a chance to select a
++    # finite value. The cap only affects ratios far outside the PPO trust region.
++    ratio = (-ppo_kl).clamp(max=20.0).exp()
+     pg_losses1 = -ratio * advantages
+     pg_losses2 = -ratio.clamp(1 - eps_clip, 1 + eps_clip_high) * advantages
+     clip_pg_losses1 = torch.maximum(pg_losses1, pg_losses2)
+diff --git a/train.py b/train.py
+index 9de6c30e0..1f0977241 100644
+--- a/train.py
++++ b/train.py
+@@ -1,4 +1,5 @@
+ import asyncio
++import os
+ 
+ from sglang.srt.constants import GPU_MEMORY_TYPE_CUDA_GRAPH, GPU_MEMORY_TYPE_KV_CACHE, GPU_MEMORY_TYPE_WEIGHTS
+ 
+@@ -12,6 +13,7 @@ from miles.utils.tracking_utils import init_tracking
+ 
+ async def train(args):
+     configure_logger()
++    skip_weight_sync_for_smoke = os.environ.get("IFM_SKIP_WEIGHT_SYNC_FOR_SMOKE", "0") == "1"
+     # allocate the GPUs
+     pgs = create_placement_groups(args)
+     init_tracking(args)
+@@ -27,7 +29,10 @@ async def train(args):
+         await rollout_manager.onload_weights.remote()
+ 
+     # always update weight first so that sglang has the loaded weights from training.
+-    await actor_model.update_weights()
++    if skip_weight_sync_for_smoke:
++        print("IFM_SKIP_WEIGHT_SYNC_FOR_SMOKE=1: skipping actor->rollout weight sync.")
++    else:
++        await actor_model.update_weights()
+ 
+     if args.check_weight_update_equal:
+         await rollout_manager.check_weights.remote(action="compare")
+@@ -94,7 +99,10 @@ async def train(args):
+         await offload_train()
+         if args.offload_rollout:
+             await rollout_manager.onload_weights.remote()
+-        await actor_model.update_weights()
++        if skip_weight_sync_for_smoke:
++            print("IFM_SKIP_WEIGHT_SYNC_FOR_SMOKE=1: skipping actor->rollout weight sync.")
++        else:
++            await actor_model.update_weights()
+         if args.offload_rollout:
+             await rollout_manager.onload_kv.remote()
+ 

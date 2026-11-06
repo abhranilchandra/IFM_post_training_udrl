@@ -1,0 +1,3 @@
+runtime:
+  partition: lowprio
+  qos: lowprio

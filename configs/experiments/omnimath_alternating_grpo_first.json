@@ -1,0 +1,38 @@
+{
+  "name": "omnimath_alternating_grpo_first",
+  "launcher": "scripts/train/run_alternating_grpo_udrl.sh",
+  "default_action": "plan",
+  "arguments": [
+    "{action}"
+  ],
+  "environment": {
+    "RUN_NAME": "omnimath_alternating_grpo_first",
+    "RUN_ROOT": "${STORAGE_ROOT}/runs/omnimath_alternating_grpo_first",
+    "DATASET_KIND": "omni",
+    "PHASE_ORDER": "grpo_first",
+    "ROUNDS": 10,
+    "NUM_NODES": 4,
+    "GPUS_PER_NODE": 8,
+    "ACTOR_NODES": 1,
+    "EVAL_NODES": 2,
+    "EVAL_NODE_OFFSET": 4,
+    "ROLLOUT_BATCH_SIZE": 64,
+    "SAMPLES_PER_PROMPT": 16,
+    "GLOBAL_BATCH_SIZE": 1024,
+    "STEPS_PER_ROLLOUT": 1,
+    "UDRL_BATCH_SIZE": 256,
+    "UDRL_SCHEDULER_EPOCHS": 10,
+    "MAX_RESPONSE_LENGTH": 4096,
+    "MAX_SEQ_LENGTH": 8192,
+    "EVAL_SAMPLES": 16,
+    "EVAL_TEMPERATURE": 1.0,
+    "EVAL_TOP_P": 0.95,
+    "EVAL_OOD": 1,
+    "EVAL_GRADING_MODE": "math_verify_llm_judge"
+  },
+  "notes": "G1 U1 ... G10 U10: fresh optimizer at every phase; fixed base KL reference. Each UDRL phase trains one epoch using the historical ten-epoch LR horizon.",
+  "historical_reference": {
+    "grpo_updates_per_phase": 63,
+    "total_phases": 20
+  }
+}

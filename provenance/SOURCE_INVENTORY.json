@@ -1,0 +1,892 @@
+[
+  {
+    "source": "ifm_miles/__init__.py",
+    "destination": "ifm_miles/__init__.py",
+    "source_sha256": "eee08b3fd9437958881b4c02d63e278c9c10f13439f22867b73fa2905be5d8cc"
+  },
+  {
+    "source": "ifm_miles/build_offline_udrl_datasets.py",
+    "destination": "ifm_miles/build_offline_udrl_datasets.py",
+    "source_sha256": "9dbbb45ee5cf9ebfce89a3229b136ac5c9885892f0f03310431265007ccf9d4b"
+  },
+  {
+    "source": "ifm_miles/build_one_correct_per_question_subset.py",
+    "destination": "ifm_miles/build_one_correct_per_question_subset.py",
+    "source_sha256": "7bce232cfe223b24837f1c9926e435922dffaa55c86312abf2f5db7909e1204c"
+  },
+  {
+    "source": "ifm_miles/checkpoint_retention.py",
+    "destination": "ifm_miles/checkpoint_retention.py",
+    "source_sha256": "3fac2afa9cec5b83d83b9fafc3ace3ec336c409f41eb9aae761accc77ea725d2"
+  },
+  {
+    "source": "ifm_miles/collect_math_passk.py",
+    "destination": "ifm_miles/collect_math_passk.py",
+    "source_sha256": "b715c277516c6d1ab64d8e4a2239cdab96edfc2bf40414d759bec877f7805115"
+  },
+  {
+    "source": "ifm_miles/combine_eval_shards.py",
+    "destination": "ifm_miles/combine_eval_shards.py",
+    "source_sha256": "982e6f3b445303393f8b0a6d451db11cc531104b7a9c8dd66777bc8821d81fbf"
+  },
+  {
+    "source": "ifm_miles/common.py",
+    "destination": "ifm_miles/common.py",
+    "source_sha256": "ff2395681e3821103a9a77dcbdfe335ad6159efdcb1857341501b04e06cac9bc"
+  },
+  {
+    "source": "ifm_miles/eval_math500_transformers.py",
+    "destination": "ifm_miles/eval_math500_transformers.py",
+    "source_sha256": "9a0391085bbebd8786995d80d0a60d76897301ee7cfadf14f706973762139b39"
+  },
+  {
+    "source": "ifm_miles/eval_math_passk_sglang.py",
+    "destination": "ifm_miles/eval_math_passk_sglang.py",
+    "source_sha256": "8f46abf28535a875c17834b8394e8992d0f5a9b77c88c4b5a3950748c8fe8144"
+  },
+  {
+    "source": "ifm_miles/experiments/__init__.py",
+    "destination": "ifm_miles/experiments/__init__.py",
+    "source_sha256": "ffa6040f69d19ba98eb48ba69a4f5b049782d4423b35040b107f041cccfe761f"
+  },
+  {
+    "source": "ifm_miles/experiments/first_error_no_answer.py",
+    "destination": "ifm_miles/experiments/first_error_no_answer.py",
+    "source_sha256": "3bc6534fa11471e9e16d882f66486336e9cf856f5b66bb78dc69d393f4032fe2"
+  },
+  {
+    "source": "ifm_miles/experiments/first_error_splice.py",
+    "destination": "ifm_miles/experiments/first_error_splice.py",
+    "source_sha256": "9e1db17b6cfa2b57afce93e82c59e73695364708399e96c06e97f5c8e1609a15"
+  },
+  {
+    "source": "ifm_miles/experiments/first_error_splice_gold_final.py",
+    "destination": "ifm_miles/experiments/first_error_splice_gold_final.py",
+    "source_sha256": "0a4a7607def254964d91735bba5c3d60318c28a547cc61f2ac6da8c7ca9676cf"
+  },
+  {
+    "source": "ifm_miles/experiments/first_error_splice_gold_solution_final.py",
+    "destination": "ifm_miles/experiments/first_error_splice_gold_solution_final.py",
+    "source_sha256": "c64b4c8ccbc252171225e1f6f98d061354cbb6944152560f7872a6b8e0c079be"
+  },
+  {
+    "source": "ifm_miles/full_corrected_solution.py",
+    "destination": "ifm_miles/full_corrected_solution.py",
+    "source_sha256": "ac00cf1bbb050ab3050f74cbdafab1ae99893a45d6932e3ab1bf8465a1650dd8"
+  },
+  {
+    "source": "ifm_miles/grpo_udrl.py",
+    "destination": "ifm_miles/grpo_udrl.py",
+    "source_sha256": "64ba11d7acaf08cde5a32cb42b1060ce65c028293d34f199de6c59958d9c654d"
+  },
+  {
+    "source": "ifm_miles/hooks.py",
+    "destination": "ifm_miles/hooks.py",
+    "source_sha256": "b4710e355b7f2630e27980d315fda3e91bfdb013917f414ab6f1dba82376371d"
+  },
+  {
+    "source": "ifm_miles/losses.py",
+    "destination": "ifm_miles/losses.py",
+    "source_sha256": "967c29a6f241cad1025762d308004591aef477c13504d3255236365f3a84af47"
+  },
+  {
+    "source": "ifm_miles/math_answers.py",
+    "destination": "ifm_miles/math_answers.py",
+    "source_sha256": "e5db72dd86a68670abf01fdc5e31748aecc202222bb3912943ec1dd960839099"
+  },
+  {
+    "source": "ifm_miles/math_passk.py",
+    "destination": "ifm_miles/math_passk.py",
+    "source_sha256": "903a9b6b43b6d9ee8b96fcbdfb6d5274bb5e2840ff9555c7eda2d044326c60ab"
+  },
+  {
+    "source": "ifm_miles/megatron_checkpoint_probe.py",
+    "destination": "ifm_miles/megatron_checkpoint_probe.py",
+    "source_sha256": "4a553a3e21e00ed58c8536bbcdc2c8b2b6b6d389d733b92abc164195d1e5f1be"
+  },
+  {
+    "source": "ifm_miles/mentor_udrl.py",
+    "destination": "ifm_miles/mentor_udrl.py",
+    "source_sha256": "131e24abed39af5254c458fb45a9b2c3a6497e66225eee92dd4e466070ea137c"
+  },
+  {
+    "source": "ifm_miles/mentor_udrl_anchored_schedule.py",
+    "destination": "ifm_miles/mentor_udrl_anchored_schedule.py",
+    "source_sha256": "459aebfb2a53368250731878a3f8796946e162b1876d46c197314c806aff2857"
+  },
+  {
+    "source": "ifm_miles/mentor_udrl_weight_schedule.py",
+    "destination": "ifm_miles/mentor_udrl_weight_schedule.py",
+    "source_sha256": "185e087c067f3b54e794bcd6654c3fe08201180c709a087271820b862572c0db"
+  },
+  {
+    "source": "ifm_miles/miles_runtime/__init__.py",
+    "destination": "ifm_miles/miles_runtime/__init__.py",
+    "source_sha256": "4ee3e51371178854b1969a53d7539f1a2b40c92978390c2bd9660a8079166276"
+  },
+  {
+    "source": "ifm_miles/miles_runtime/artifact_identity.py",
+    "destination": "ifm_miles/miles_runtime/artifact_identity.py",
+    "source_sha256": "3145bf02ab5031bb5d4029a36fe8f98390470d53686a37a99c56ffc5d50ff959"
+  },
+  {
+    "source": "ifm_miles/miles_runtime/cli.py",
+    "destination": "ifm_miles/miles_runtime/cli.py",
+    "source_sha256": "cf92e2b75fa8bf78c960b5b10c6472a5695a68937cbf260682958b858b5a0c24"
+  },
+  {
+    "source": "ifm_miles/miles_runtime/command.py",
+    "destination": "ifm_miles/miles_runtime/command.py",
+    "source_sha256": "8d23aa284e8e8f09a21fdd26d1d9259ecbb8211296acd02722ff4e72936999bd"
+  },
+  {
+    "source": "ifm_miles/miles_runtime/config.py",
+    "destination": "ifm_miles/miles_runtime/config.py",
+    "source_sha256": "99bf4c42ac04bc7d2973b8e281b9fa4d410773e6ea1869ebbf07b7909486cdf6"
+  },
+  {
+    "source": "ifm_miles/miles_runtime/container.py",
+    "destination": "ifm_miles/miles_runtime/container.py",
+    "source_sha256": "913c2ff742e5b97548a104b7c7803085961f21cb1668b045e0789211f01f6d9b"
+  },
+  {
+    "source": "ifm_miles/miles_runtime/conversion.py",
+    "destination": "ifm_miles/miles_runtime/conversion.py",
+    "source_sha256": "fbc682e7198de6ed3d66f63d2d4c3fdd460e89358f7fe373342c45a9e8861db9"
+  },
+  {
+    "source": "ifm_miles/miles_runtime/epoch_frozen_udrl.py",
+    "destination": "ifm_miles/miles_runtime/epoch_frozen_udrl.py",
+    "source_sha256": "569c548b414830f0c278d033c15f530af7829cd9d697209594f3fb5ac7f751e9"
+  },
+  {
+    "source": "ifm_miles/miles_runtime/generate.py",
+    "destination": "ifm_miles/miles_runtime/generate.py",
+    "source_sha256": "aa2e6dbc255af73dd73797039fb487243fbaf51ddd046379bd7be0d480ab1f27"
+  },
+  {
+    "source": "ifm_miles/miles_runtime/gpu_telemetry.py",
+    "destination": "ifm_miles/miles_runtime/gpu_telemetry.py",
+    "source_sha256": "57cb697b5d8cafe6aa7af1d4b2c29618791d7d6fc516c8af544a332c78269b7b"
+  },
+  {
+    "source": "ifm_miles/miles_runtime/held_allocation.py",
+    "destination": "ifm_miles/miles_runtime/held_allocation.py",
+    "source_sha256": "0031795722cc1fabd7a59614ec1594e0ccebd2d61f711d2a6d76e562b634c8e5"
+  },
+  {
+    "source": "ifm_miles/miles_runtime/hooks.py",
+    "destination": "ifm_miles/miles_runtime/hooks.py",
+    "source_sha256": "e39da31658754325e44570c0062730098e7e571d9dc58cd93b2a701ce72893d3"
+  },
+  {
+    "source": "ifm_miles/miles_runtime/joint_cache.py",
+    "destination": "ifm_miles/miles_runtime/joint_cache.py",
+    "source_sha256": "37b68bcaeec23a9a55b25037a4e6668c8d782faae041224b7c1b2046f282bd3d"
+  },
+  {
+    "source": "ifm_miles/miles_runtime/launcher.py",
+    "destination": "ifm_miles/miles_runtime/launcher.py",
+    "source_sha256": "75cbb02f95164ec336ec5a58b98c5dc64a533ec440fbadb8268cb36d67cdbc4a"
+  },
+  {
+    "source": "ifm_miles/miles_runtime/math_verifier.py",
+    "destination": "ifm_miles/miles_runtime/math_verifier.py",
+    "source_sha256": "5a61cb3fae5f611046facb9ebf1e08d4b25ef49e34b826e2dbbf61dce8f62d6f"
+  },
+  {
+    "source": "ifm_miles/miles_runtime/objectives.py",
+    "destination": "ifm_miles/miles_runtime/objectives.py",
+    "source_sha256": "2ec10a3a5adf160f3592ff3ba610d198182fdd168363394bacf586b8d7cd1a65"
+  },
+  {
+    "source": "ifm_miles/miles_runtime/preflight.py",
+    "destination": "ifm_miles/miles_runtime/preflight.py",
+    "source_sha256": "331cb9241d1f054f5a1228eb7b1cab9653c5db27937f5326ce6fed88c2b8cedb"
+  },
+  {
+    "source": "ifm_miles/miles_runtime/prompts.py",
+    "destination": "ifm_miles/miles_runtime/prompts.py",
+    "source_sha256": "e533e574f9053e002b2c99124f971e101eb8cf6e675f1e8629102b7f59f51a92"
+  },
+  {
+    "source": "ifm_miles/miles_runtime/resource_plan.py",
+    "destination": "ifm_miles/miles_runtime/resource_plan.py",
+    "source_sha256": "6a0169b1dcaad9a6e978dcadca75cec2ead3bceec8dc8f41104c2e8b0047b41c"
+  },
+  {
+    "source": "ifm_miles/miles_runtime/rollout_logging.py",
+    "destination": "ifm_miles/miles_runtime/rollout_logging.py",
+    "source_sha256": "f1bd074614c1a57e82e49d0ffd17bfc8c0aa3992ac69619852d9468e31b4c866"
+  },
+  {
+    "source": "ifm_miles/miles_runtime/runtime_identity.py",
+    "destination": "ifm_miles/miles_runtime/runtime_identity.py",
+    "source_sha256": "f4091f80e7c24c2cc3ef2b0ceb1c83e4c358c251bffba3501a1e03d5b14ab40d"
+  },
+  {
+    "source": "ifm_miles/miles_runtime/settings.py",
+    "destination": "ifm_miles/miles_runtime/settings.py",
+    "source_sha256": "7249be8deb8d83b8bd000f9180d8cf9ed4fc8b3be7aab5cf3fd714dbe4242651"
+  },
+  {
+    "source": "ifm_miles/miles_runtime/slurm_node.py",
+    "destination": "ifm_miles/miles_runtime/slurm_node.py",
+    "source_sha256": "1c91210982d10176c8101b2bc86f272e4d5c5339e094975d9874ad1eef9f7b33"
+  },
+  {
+    "source": "ifm_miles/miles_runtime/source_snapshot.py",
+    "destination": "ifm_miles/miles_runtime/source_snapshot.py",
+    "source_sha256": "41e1e3d737ae613bcad81efc77a025486ed3f938a8ebee9a28d39ebacb1b42b7"
+  },
+  {
+    "source": "ifm_miles/offline_udrl_experiment.py",
+    "destination": "ifm_miles/offline_udrl_experiment.py",
+    "source_sha256": "1f3d8896c5b382609397ce15f130ca738f31dffc3895f2f19b9968bba59522c6"
+  },
+  {
+    "source": "ifm_miles/postprocess_rollout_math_verify.py",
+    "destination": "ifm_miles/postprocess_rollout_math_verify.py",
+    "source_sha256": "22251c858ce32048be45a5aefd74a4e665176d4314a8306d6f121b0795ece0ac"
+  },
+  {
+    "source": "ifm_miles/prepare_full_corrected_sft.py",
+    "destination": "ifm_miles/prepare_full_corrected_sft.py",
+    "source_sha256": "0955dfddf8e585ccde76219cdfdadbd892b5fd788c23bb44a2217c081974ff01"
+  },
+  {
+    "source": "ifm_miles/prepare_masked_sft.py",
+    "destination": "ifm_miles/prepare_masked_sft.py",
+    "source_sha256": "99f0b847e7cb3887156871549cfc855ae8dfc17fd3fb85349df46a204ffc2e62"
+  },
+  {
+    "source": "ifm_miles/prepare_offline_udrl_outcomes_sft.py",
+    "destination": "ifm_miles/prepare_offline_udrl_outcomes_sft.py",
+    "source_sha256": "cb675e38893fd045cd4c26d1b4830c2a568e48b989d13f971b582d9d4fa56580"
+  },
+  {
+    "source": "ifm_miles/prepare_offline_udrl_sft.py",
+    "destination": "ifm_miles/prepare_offline_udrl_sft.py",
+    "source_sha256": "7ca9ca525636ba148bd2f09b8a444a2d37c43ddd69f9d6573155bb8a72fe4829"
+  },
+  {
+    "source": "ifm_miles/prepare_online_prompts.py",
+    "destination": "ifm_miles/prepare_online_prompts.py",
+    "source_sha256": "72589a79b49120ce708735f54b9db5fc7c7fc727189b8ad82455af278feddb05"
+  },
+  {
+    "source": "ifm_miles/prompts.py",
+    "destination": "ifm_miles/prompts.py",
+    "source_sha256": "26a876b2102ad7b87d2884a639deecefe755cdf3225b965545e342c92f894cd4"
+  },
+  {
+    "source": "ifm_miles/repair_gemma2_hf_export.py",
+    "destination": "ifm_miles/repair_gemma2_hf_export.py",
+    "source_sha256": "b5e6530e6aa2e60531b4cda458b53021e5643149cc041316b500dde78c4edefe"
+  },
+  {
+    "source": "ifm_miles/robust_udrl.py",
+    "destination": "ifm_miles/robust_udrl.py",
+    "source_sha256": "4d941c45af51238b26fb9c2c9b28b0a67f29275986fc65d7136d20fe504cefeb"
+  },
+  {
+    "source": "ifm_miles/rollouts/__init__.py",
+    "destination": "ifm_miles/rollouts/__init__.py",
+    "source_sha256": "2cb1e295c30855528ee4ee8d9818e7dac95aa0b9ab3f87e2c924e2f96b7b34d8"
+  },
+  {
+    "source": "ifm_miles/rollouts/first_error_no_answer_rollout.py",
+    "destination": "ifm_miles/rollouts/first_error_no_answer_rollout.py",
+    "source_sha256": "a1274c311adaa0c00ee068408b9a4b9a3037e93268bfd4bb6731a70aaad0d80c"
+  },
+  {
+    "source": "ifm_miles/rollouts/first_error_splice_gold_final_rollout.py",
+    "destination": "ifm_miles/rollouts/first_error_splice_gold_final_rollout.py",
+    "source_sha256": "ee65599c2b7f5e5afc69daca4c7ed474533153842c19e58a6fb2d30548fc0218"
+  },
+  {
+    "source": "ifm_miles/rollouts/first_error_splice_gold_solution_final_rollout.py",
+    "destination": "ifm_miles/rollouts/first_error_splice_gold_solution_final_rollout.py",
+    "source_sha256": "b5b5ce2ded17d123070259ceeb395e3889bc5ae7054b469b790dfb83f6363271"
+  },
+  {
+    "source": "ifm_miles/rollouts/first_error_splice_rollout.py",
+    "destination": "ifm_miles/rollouts/first_error_splice_rollout.py",
+    "source_sha256": "4a8e783561b2aa750f4b2378f6da6c636d581a68bd2ad82a2c2fcf4ea6b3f4d3"
+  },
+  {
+    "source": "ifm_miles/rollouts/grpo_udrl_persistent_rollout.py",
+    "destination": "ifm_miles/rollouts/grpo_udrl_persistent_rollout.py",
+    "source_sha256": "ca617469b62c5015abbe87795dd39a08a123200ab4468c4e72f70a7434e36a0a"
+  },
+  {
+    "source": "ifm_miles/rollouts/grpo_udrl_rollout.py",
+    "destination": "ifm_miles/rollouts/grpo_udrl_rollout.py",
+    "source_sha256": "7021c1f8b328e9b48f949f6527e2d6171258ef259725dce8db84889457d792db"
+  },
+  {
+    "source": "ifm_miles/rollouts/pretokenized_sft_rollout.py",
+    "destination": "ifm_miles/rollouts/pretokenized_sft_rollout.py",
+    "source_sha256": "3b800e2b1d78cdd2f557fd553c84897a48e7f0d3bc15ce5f569695430766f775"
+  },
+  {
+    "source": "ifm_miles/rollouts/robust_grpo_udrl_rollout.py",
+    "destination": "ifm_miles/rollouts/robust_grpo_udrl_rollout.py",
+    "source_sha256": "f4f02ef8df764d10f5306725730aa10c06ad4a62891474622e3d92ec05acb189"
+  },
+  {
+    "source": "ifm_miles/rollouts/robust_udrl_only_correct_wrong_rollout.py",
+    "destination": "ifm_miles/rollouts/robust_udrl_only_correct_wrong_rollout.py",
+    "source_sha256": "66bcc79efe144d8a31aa12ded06e356eecd0da4e7039dcd3105be80c78b2e3dd"
+  },
+  {
+    "source": "ifm_miles/rollouts/robust_udrl_only_wrong_rollout.py",
+    "destination": "ifm_miles/rollouts/robust_udrl_only_wrong_rollout.py",
+    "source_sha256": "6154a1eec53cf747eab70e6cc8fea72bb0c58fa57277eb9a2748cd137b2b2d9d"
+  },
+  {
+    "source": "ifm_miles/rollouts/safe_math_verify.py",
+    "destination": "ifm_miles/rollouts/safe_math_verify.py",
+    "source_sha256": "d135d2100520dc1130dca408c6f49cfacc1d0450e65c97f3500dca99c1eff984"
+  },
+  {
+    "source": "ifm_miles/rollouts/substep_masked_rollout.py",
+    "destination": "ifm_miles/rollouts/substep_masked_rollout.py",
+    "source_sha256": "c10e27f423106684ada4f797597922d6ccf26d7362c302cede506c6f0031ceea"
+  },
+  {
+    "source": "ifm_miles/rollouts/udrl_only_correct_wrong_rollout.py",
+    "destination": "ifm_miles/rollouts/udrl_only_correct_wrong_rollout.py",
+    "source_sha256": "84b921802d7dd18e211148adb7df661e00bade35d51f1f1627e52a6ee6822c9f"
+  },
+  {
+    "source": "ifm_miles/rollouts/udrl_only_wrong_rollout.py",
+    "destination": "ifm_miles/rollouts/udrl_only_wrong_rollout.py",
+    "source_sha256": "d25a4fe967d3a3a22e90f0a67882832c3ceefc3f15e97f912d6e073e15d872a5"
+  },
+  {
+    "source": "ifm_miles/substep_masking.py",
+    "destination": "ifm_miles/substep_masking.py",
+    "source_sha256": "a9c68c65c472d069e74ee96d730eb16806feee1d933cdf065aedc93afe60e4c4"
+  },
+  {
+    "source": "ifm_miles/summarize_math_passk_shards.py",
+    "destination": "ifm_miles/summarize_math_passk_shards.py",
+    "source_sha256": "74be6cf654910b95faaaffa12eb6243dee7452c44fd9b3c90ac94ba2ce8cc836"
+  },
+  {
+    "source": "ifm_miles/teacher.py",
+    "destination": "ifm_miles/teacher.py",
+    "source_sha256": "f1334fba5188f57b1390a5ae3b87e831f7f02ca4d20f298d071d2655ece1efdd"
+  },
+  {
+    "source": "ifm_miles/udrl_anchored.py",
+    "destination": "ifm_miles/udrl_anchored.py",
+    "source_sha256": "087516c32fb98b35384ff0392c0f0a0ac9acf0df83cdbd19e6e0f126feab7cf9"
+  },
+  {
+    "source": "ifm_miles/udrl_only.py",
+    "destination": "ifm_miles/udrl_only.py",
+    "source_sha256": "362216c3088390154a66e80c5c07852110b98485c3cf6e0a8f277da700df370b"
+  },
+  {
+    "source": "teacher_critique_udrl/__init__.py",
+    "destination": "teacher_critique_udrl/__init__.py",
+    "source_sha256": "9a06ff1ed27688e6de256f341366c9332f2429be234c4842258307b354b58b60"
+  },
+  {
+    "source": "teacher_critique_udrl/audit_false_negatives.py",
+    "destination": "teacher_critique_udrl/audit_false_negatives.py",
+    "source_sha256": "dd295dd74c0873a61450a2459f522eff45a2e5a8478124ade761d68683eaa7e2"
+  },
+  {
+    "source": "teacher_critique_udrl/teacher_feedback.py",
+    "destination": "teacher_critique_udrl/teacher_feedback.py",
+    "source_sha256": "ce86009fc7aa7ec7abeb410566a33c27a4712be06e4897729fd07fc3abddc23d"
+  },
+  {
+    "source": "teacher_critique_udrl/test_audit_false_negatives.py",
+    "destination": "teacher_critique_udrl/test_audit_false_negatives.py",
+    "source_sha256": "83789a8842ec14e0bdb5a049d788cd110afc3c6eb78b96ccb1999ee5df969063"
+  },
+  {
+    "source": "teacher_critique_udrl/test_http_client.py",
+    "destination": "teacher_critique_udrl/test_http_client.py",
+    "source_sha256": "1552171efb016d9660857ca7da65df33175aff61156c2967487ca8584c8e60a1"
+  },
+  {
+    "source": "teacher_critique_udrl/test_real_pipeline.py",
+    "destination": "teacher_critique_udrl/test_real_pipeline.py",
+    "source_sha256": "fe59d43268a035a0d6423eb7b18aff111f8e6999061f8f3bff664c34055e5005"
+  },
+  {
+    "source": "teacher_critique_udrl/test_teacher_feedback.py",
+    "destination": "teacher_critique_udrl/test_teacher_feedback.py",
+    "source_sha256": "af528d7cd461b75f5e2d66dcf803aec3e199b4b0980bf09a70f345610444112f"
+  },
+  {
+    "source": "teacher_critique_udrl/workflow.py",
+    "destination": "teacher_critique_udrl/workflow.py",
+    "source_sha256": "421948425006146ed1563c8c74a06ee18fa23bc98b87058339fe8e9e37347fb3"
+  },
+  {
+    "source": "ood_eval/eval_ood.py",
+    "destination": "ood_eval/eval_ood.py",
+    "source_sha256": "20d72beeab75350c313edf6b095c490ac92ceea68166bbe952124e1c0eac8d51"
+  },
+  {
+    "source": "ood_eval/prepare_datasets.py",
+    "destination": "ood_eval/prepare_datasets.py",
+    "source_sha256": "3e3649601e844d02a97670839f640c7fe2fbcf8c7855667edf63a9d0b58a6fd1"
+  },
+  {
+    "source": "omni_math/prepare_dataset.py",
+    "destination": "data_tools/prepare_omnimath.py",
+    "source_sha256": "b752eb94f4b4cb6c4f1cf01a421e785980fca67ba6a90f4e4ae1e87c8e8cfcde"
+  },
+  {
+    "source": "prepare_math7500_jsonl.py",
+    "destination": "data_tools/prepare_math7500.py",
+    "source_sha256": "d6a31ff8183d769da7f35cba5bd8be82342edaa90264ef1d3b702f36f82348e3"
+  },
+  {
+    "source": "configs/model_args/gemma2_2b.sh",
+    "destination": "configs/model_args/gemma2_2b.sh",
+    "source_sha256": "282e0d99e7b81ad7ab65ca16450e9887d6e8aad270bd1719a4664ea7268a41a5"
+  },
+  {
+    "source": "configs/model_args/qwen2.5_1.5b.sh",
+    "destination": "configs/model_args/qwen2.5_1.5b.sh",
+    "source_sha256": "3e196cb0a41b99f88fa1fe9ddb858b3096feb039de18076f8e6a3ab1da75d4f8"
+  },
+  {
+    "source": "configs/model_args/qwen3_1.7b_base.sh",
+    "destination": "configs/model_args/qwen3_1.7b_base.sh",
+    "source_sha256": "9ec1f225b3d949236f4d7f2ba042a7898bda047d12397cacd4c73852a68b44bc"
+  },
+  {
+    "source": "configs/model_args/qwen3_4b_instruct_2507.sh",
+    "destination": "configs/model_args/qwen3_4b_instruct_2507.sh",
+    "source_sha256": "38a643529f2b2f0f1b0e1ec90c201a07071bd0e3efbbcb92c2f15f6d23914587"
+  },
+  {
+    "source": "configs/miles_runtime/h200_lowprio.yaml",
+    "destination": "configs/miles_runtime/h200_lowprio.yaml",
+    "source_sha256": "020c7af02e85d4e42334b6e3326895fc144d628ab82a71c0064e76999e066b2d"
+  },
+  {
+    "source": "configs/miles_runtime/qwen3_1p7b_grpo_async_pipeline_4node.yaml",
+    "destination": "configs/miles_runtime/qwen3_1p7b_grpo_async_pipeline_4node.yaml",
+    "source_sha256": "12ceebf750e7b760fd436088b0e29fcd2568734c1383f56ccedce833ec4ba548"
+  },
+  {
+    "source": "configs/miles_runtime/qwen3_1p7b_grpo_fully_async_8node.yaml",
+    "destination": "configs/miles_runtime/qwen3_1p7b_grpo_fully_async_8node.yaml",
+    "source_sha256": "0f5977d9021a09af9ba28f8a65b7dd3b737846a32050d570dfee2a7007686f6d"
+  },
+  {
+    "source": "configs/miles_runtime/qwen3_1p7b_grpo_sync_1node_smoke.yaml",
+    "destination": "configs/miles_runtime/qwen3_1p7b_grpo_sync_1node_smoke.yaml",
+    "source_sha256": "4dbab28cb7fc648b119b1e1c901271cce90117129069e2c73ce08a4e73047235"
+  },
+  {
+    "source": "configs/miles_runtime/qwen3_1p7b_grpo_sync_2node_h200_benchmark.yaml",
+    "destination": "configs/miles_runtime/qwen3_1p7b_grpo_sync_2node_h200_benchmark.yaml",
+    "source_sha256": "afa0d58eee35fd19b78589e712cb879f4452c284ec7e25758c6b917c79164481"
+  },
+  {
+    "source": "configs/miles_runtime/qwen3_1p7b_grpo_sync_2node_smoke.yaml",
+    "destination": "configs/miles_runtime/qwen3_1p7b_grpo_sync_2node_smoke.yaml",
+    "source_sha256": "10d7ee993efa47da526f2ef226aad06afc59c87aa611555540942e89aedb3b66"
+  },
+  {
+    "source": "configs/miles_runtime/qwen3_1p7b_grpo_sync_4node.yaml",
+    "destination": "configs/miles_runtime/qwen3_1p7b_grpo_sync_4node.yaml",
+    "source_sha256": "a55eb971d15ae19c7d07217f1fb5c44e1e2a36aa5df708691b36a0136577b99b"
+  },
+  {
+    "source": "configs/miles_runtime/qwen3_1p7b_grpo_udrl_fully_async_8node.yaml",
+    "destination": "configs/miles_runtime/qwen3_1p7b_grpo_udrl_fully_async_8node.yaml",
+    "source_sha256": "154041e373ae723a1c2f50cc7efebf70ba85fcb774fc9d0618c1f8a859ba9610"
+  },
+  {
+    "source": "configs/miles_runtime/qwen3_1p7b_grpo_udrl_sync_1node_smoke.yaml",
+    "destination": "configs/miles_runtime/qwen3_1p7b_grpo_udrl_sync_1node_smoke.yaml",
+    "source_sha256": "6d2bb21cc5175c2130b1b535580f7d0502eb059ae9ff9b50c54039ca5337bc34"
+  },
+  {
+    "source": "configs/miles_runtime/qwen3_1p7b_grpo_udrl_sync_4node.yaml",
+    "destination": "configs/miles_runtime/qwen3_1p7b_grpo_udrl_sync_4node.yaml",
+    "source_sha256": "469f8821de68a0286d5c9ec0fddb9f26d8a3d5e6291aaacf421831a770446010"
+  },
+  {
+    "source": "configs/miles_runtime/qwen3_1p7b_math7500_base.yaml",
+    "destination": "configs/miles_runtime/qwen3_1p7b_math7500_base.yaml",
+    "source_sha256": "7296d84300597b7bae6a52c1c012ea50e6a17557c5630fb5c6d11066efd43678"
+  },
+  {
+    "source": "configs/miles_runtime/qwen3_1p7b_smoke_base.yaml",
+    "destination": "configs/miles_runtime/qwen3_1p7b_smoke_base.yaml",
+    "source_sha256": "9afde3c8ba8d3853b851da51b0c3ce69c39b62c095685f9d7f3feca588251e1c"
+  },
+  {
+    "source": "configs/miles_runtime/qwen3_1p7b_udrl_correct_wrong_sync_4node.yaml",
+    "destination": "configs/miles_runtime/qwen3_1p7b_udrl_correct_wrong_sync_4node.yaml",
+    "source_sha256": "a7224f579ea9cda6763cc01d54bc0b6d1b237a43cf5667e99b4ccad8d972618b"
+  },
+  {
+    "source": "configs/miles_runtime/qwen3_1p7b_udrl_wrong_sync_4node.yaml",
+    "destination": "configs/miles_runtime/qwen3_1p7b_udrl_wrong_sync_4node.yaml",
+    "source_sha256": "95a92765ee44ddf23432af6bfb4e6edb47f6cdd3da05311f2a59981f4ba070ba"
+  },
+  {
+    "source": "configs/miles_runtime/qwen3_4b_instruct_grpo_replay_to825_lowprio.yaml",
+    "destination": "configs/miles_runtime/qwen3_4b_instruct_grpo_replay_to825_lowprio.yaml",
+    "source_sha256": "efad100ab27b0e26bafa47585daf025ee1947805bccc9ac2663e6e00166c190b"
+  },
+  {
+    "source": "configs/miles_runtime/qwen3_4b_instruct_grpo_sync_4node.yaml",
+    "destination": "configs/miles_runtime/qwen3_4b_instruct_grpo_sync_4node.yaml",
+    "source_sha256": "9ef5f61ab2caf14c28860c8310e8726aa86c5a7779e0e6f2a03458cc025c3d4b"
+  },
+  {
+    "source": "configs/miles_runtime/qwen3_4b_instruct_grpo_sync_4node_throughput_probe.yaml",
+    "destination": "configs/miles_runtime/qwen3_4b_instruct_grpo_sync_4node_throughput_probe.yaml",
+    "source_sha256": "6d4b1d7ad29eec7d8f5225a69db806b05d1b883a48d9aa99c4607934f8ef3d46"
+  },
+  {
+    "source": "configs/miles_runtime/qwen3_4b_instruct_grpo_udrl_kl_linear_fullrun_sync_4node.yaml",
+    "destination": "configs/miles_runtime/qwen3_4b_instruct_grpo_udrl_kl_linear_fullrun_sync_4node.yaml",
+    "source_sha256": "953276f0cf0ada2d6ffc2a68a99b9f4e56d4dc607c3fd79e98279193593aa7b5"
+  },
+  {
+    "source": "configs/miles_runtime/qwen3_4b_instruct_grpo_udrl_kl_linear_fullrun_sync_4node_v2.yaml",
+    "destination": "configs/miles_runtime/qwen3_4b_instruct_grpo_udrl_kl_linear_fullrun_sync_4node_v2.yaml",
+    "source_sha256": "030313b30072a78eab0b32e34aa3300b6423c24361ca5602c0f9dd04f00ac239"
+  },
+  {
+    "source": "configs/miles_runtime/qwen3_4b_instruct_grpo_udrl_kl_linear_fullrun_sync_4node_v2_resume_safe.yaml",
+    "destination": "configs/miles_runtime/qwen3_4b_instruct_grpo_udrl_kl_linear_fullrun_sync_4node_v2_resume_safe.yaml",
+    "source_sha256": "a79a0d6d1a0105e0e3a568b9cf049ccf91cf5baf0908e350ad5f4e45c1a28c4b"
+  },
+  {
+    "source": "configs/miles_runtime/qwen3_4b_instruct_math7500_base.yaml",
+    "destination": "configs/miles_runtime/qwen3_4b_instruct_math7500_base.yaml",
+    "source_sha256": "35b903e00551840ff84effbeee6fe710f59a33378b3ac788d965f347d8ab05fb"
+  },
+  {
+    "source": "configs/miles_runtime/qwen3_4b_instruct_udrl_correct_sync_4node.yaml",
+    "destination": "configs/miles_runtime/qwen3_4b_instruct_udrl_correct_sync_4node.yaml",
+    "source_sha256": "df7247f313e1f6e3e98d43b8110e9557e416126a2b2d347fbccc10ee7a7735a3"
+  },
+  {
+    "source": "configs/miles_runtime/qwen3_4b_instruct_udrl_correct_wrong_sync_4node.yaml",
+    "destination": "configs/miles_runtime/qwen3_4b_instruct_udrl_correct_wrong_sync_4node.yaml",
+    "source_sha256": "fd41480aa178b514f8ebc727e20b9ae18a3d88e8311590e860bb29448f852642"
+  },
+  {
+    "source": "configs/miles_runtime/qwen3_4b_instruct_udrl_wrong_sync_4node.yaml",
+    "destination": "configs/miles_runtime/qwen3_4b_instruct_udrl_wrong_sync_4node.yaml",
+    "source_sha256": "6251325722169c60e01b795cb8f4abab6f9b886623e54f24bd71f15a6306d0b9"
+  },
+  {
+    "source": "final_full_dataset_runs/run_grpo.sh",
+    "destination": "scripts/train/run_grpo.sh",
+    "source_sha256": "7200d4cc74e6407d06c2bd09688a202896885eff38d62c0b751a2edbbaa5ec0c"
+  },
+  {
+    "source": "final_full_dataset_runs/run_grpo_annealed_udrl.sh",
+    "destination": "scripts/train/run_grpo_annealed_udrl.sh",
+    "source_sha256": "550766d22af431e454356194f677795acea2dab92a812155cc5a4e9e678829b1"
+  },
+  {
+    "source": "final_full_dataset_runs/run_offline_udrl_balanced_mixed.sh",
+    "destination": "scripts/train/run_offline_udrl_balanced_mixed.sh",
+    "source_sha256": "c823caaa6d926d6f15b0497e44967e160c11e1a2863e75e4b763241193338956"
+  },
+  {
+    "source": "final_full_dataset_runs/run_offline_udrl_correct_only.sh",
+    "destination": "scripts/train/run_offline_udrl_correct_only.sh",
+    "source_sha256": "91802853bcd21f5a1007e0c7af41105513aeacd6b716141c846b5ba35508c3b1"
+  },
+  {
+    "source": "final_full_dataset_runs/run_offline_udrl_full_mixed.sh",
+    "destination": "scripts/train/run_offline_udrl_full_mixed.sh",
+    "source_sha256": "ad8b9b8efdc89b0a908fe1d41fdc20644d42cca550b3e12cb3f81bc80225dee9"
+  },
+  {
+    "source": "final_full_dataset_runs/run_offline_udrl_iterative_correct.sh",
+    "destination": "scripts/train/run_offline_udrl_iterative_correct.sh",
+    "source_sha256": "f08ca91321cd19d90b8da2621fb9a0324d783b80ebeaa6c43a947192e913e8a5"
+  },
+  {
+    "source": "final_full_dataset_runs/run_offline_udrl_iterative_mixed.sh",
+    "destination": "scripts/train/run_offline_udrl_iterative_mixed.sh",
+    "source_sha256": "72b6ee9c52f1b075b8dc9904a5d505065d0e98236f218b11aa3ed88a4cb93765"
+  },
+  {
+    "source": "final_full_dataset_runs/run_offline_udrl_iterative_wrong.sh",
+    "destination": "scripts/train/run_offline_udrl_iterative_wrong.sh",
+    "source_sha256": "a7306c369fc8624ee8dd0501d2da2bb97847f99e4515a92c2386a280c381f1ab"
+  },
+  {
+    "source": "final_full_dataset_runs/run_offline_udrl_wrong_only.sh",
+    "destination": "scripts/train/run_offline_udrl_wrong_only.sh",
+    "source_sha256": "7604e873a8ad87f1954b810e109d40edb66d8a623e1dd9d13cd7a1a37f6b070a"
+  },
+  {
+    "source": "final_full_dataset_runs/run_udrl_only.sh",
+    "destination": "scripts/train/run_udrl_only.sh",
+    "source_sha256": "e3948486904d800be596d365794dbdc04a86e02ad6d5d72439863d535a772e93"
+  },
+  {
+    "source": "final_full_dataset_runs/data_helpers/build_offline_udrl_subsets.sh",
+    "destination": "scripts/data/build_offline_udrl_subsets.sh",
+    "source_sha256": "57c1089df98d059bfc0591a4a82a94025b7d87e03c3108acf77b63ca0999e96c"
+  },
+  {
+    "source": "final_full_dataset_runs/data_helpers/run_generate_verified_rollouts.sh",
+    "destination": "scripts/data/run_generate_verified_rollouts.sh",
+    "source_sha256": "e76b53f82dca30b2b21518fab44768f0c29f32d5da1e8c85e769eae50858c001"
+  },
+  {
+    "source": "final_full_dataset_runs/eval_helpers/run_online_checkpoint_evals.sh",
+    "destination": "scripts/eval/run_online_checkpoint_evals.sh",
+    "source_sha256": "f35d47648ed5f0bdfbcc309337ea3438b41d37c6490e3c223e8e36963c07ed55"
+  },
+  {
+    "source": "ood_eval/run_ood_eval.sh",
+    "destination": "scripts/eval/run_ood_eval.sh",
+    "source_sha256": "4c5315dd2319b1230bd0004d9365d09dc73705e818c0664b274366369791a4b2"
+  },
+  {
+    "source": "teacher_critique_udrl/run_teacher_critique_udrl.sh",
+    "destination": "scripts/train/run_teacher_critique_udrl.sh",
+    "source_sha256": "f0bc21ad98a147c50ada85c40923bd186993e020823cee6667ebcc97c44c38af"
+  },
+  {
+    "source": "joint_offline_udrl/run_joint.sh",
+    "destination": "scripts/train/run_joint_grpo_offline_udrl.sh",
+    "source_sha256": "c6589b8ec86b26f0e215f8c0d7b1a637615e38fad0f4dd1ecec79b3ef007e37a"
+  },
+  {
+    "source": "scripts/miles_runtime/slurm_entry.sh",
+    "destination": "scripts/miles_runtime/slurm_entry.sh",
+    "source_sha256": "b326c638ed306a5cbe8b629468e47517c66096945d1ec4596e6fe13e56c1a8b9"
+  },
+  {
+    "source": "scripts/miles_runtime/validate_native_matrix.py",
+    "destination": "scripts/miles_runtime/validate_native_matrix.py",
+    "source_sha256": "550ebd528051d971b4b58620f8699fab5903d6c9cd9d944979b97d3a8e5765ca"
+  },
+  {
+    "source": "scripts/miles_runtime/slurm_validate_native_matrix.sh",
+    "destination": "scripts/miles_runtime/slurm_validate_native_matrix.sh",
+    "source_sha256": "db4eb3ce99fd75a1085608af7b94d536482ecb4f7f62e26044d3be3ad6d7b5ff"
+  },
+  {
+    "source": "scripts/watch_checkpoint_retention.py",
+    "destination": "scripts/watch_checkpoint_retention.py",
+    "source_sha256": "595b9d7e16f531275b826e1e6399a648bd2967e768c9022eef41ea78f30c8f20"
+  },
+  {
+    "source": "tests/test_grpo_udrl.py",
+    "destination": "tests/test_grpo_udrl.py",
+    "source_sha256": "d111c0b877351c3b4616a33e62456d7383f27a70e5a9d77e55b9bfe7e1239126"
+  },
+  {
+    "source": "tests/test_udrl_only.py",
+    "destination": "tests/test_udrl_only.py",
+    "source_sha256": "9133a8a9a3c7a5a4baa332f4b9f165cfa3944afb8c479c77241e066e60070445"
+  },
+  {
+    "source": "tests/test_robust_udrl.py",
+    "destination": "tests/test_robust_udrl.py",
+    "source_sha256": "3f708bea96b1b989ed16823683adbdda7227b1866fb712a569ba0f984a8e1990"
+  },
+  {
+    "source": "tests/test_mentor_udrl_weight_schedule.py",
+    "destination": "tests/test_mentor_udrl_weight_schedule.py",
+    "source_sha256": "16637c1a2b4b04c5ff4051fa061bcfafda9264f625ac115311714893899f5773"
+  },
+  {
+    "source": "tests/test_miles_runtime_udrl.py",
+    "destination": "tests/test_miles_runtime_udrl.py",
+    "source_sha256": "1d68633c04c75c19e9c3c1a30be936f44c7b341dea9fdbb9a1e98617c67b8c17"
+  },
+  {
+    "source": "tests/test_miles_runtime_config.py",
+    "destination": "tests/test_miles_runtime_config.py",
+    "source_sha256": "f95d78c866a15163d0b6054aecc8c28a41254b94464c0675312cce45dc984906"
+  },
+  {
+    "source": "tests/test_miles_runtime_prompts.py",
+    "destination": "tests/test_miles_runtime_prompts.py",
+    "source_sha256": "a3b49121082dd1fd2dfe7303e049cd036e63561da3eb1ad1e96e86c2c5cdc4ad"
+  },
+  {
+    "source": "tests/test_miles_runtime_matrix.py",
+    "destination": "tests/test_miles_runtime_matrix.py",
+    "source_sha256": "839921a61e4762752f59186902ef404317cd41a4524dd4a80647f0de289b819a"
+  },
+  {
+    "source": "tests/test_miles_runtime_artifact_identity.py",
+    "destination": "tests/test_miles_runtime_artifact_identity.py",
+    "source_sha256": "6a0c2d55f08f2a889561513993cec566e33c8385380de8c522e4552d633b219d"
+  },
+  {
+    "source": "tests/test_miles_runtime_identity.py",
+    "destination": "tests/test_miles_runtime_identity.py",
+    "source_sha256": "457198fb97f87ed163c611bee9b1af7c3df833e030e18011a745ccf008aede07"
+  },
+  {
+    "source": "tests/test_online_math_verifier.py",
+    "destination": "tests/test_online_math_verifier.py",
+    "source_sha256": "f1229322623f030d68a413b172de4f459d134e5451968378464bee17b05a1688"
+  },
+  {
+    "source": "tests/test_safe_math_verify.py",
+    "destination": "tests/test_safe_math_verify.py",
+    "source_sha256": "cca61efd4cf21b6a51249da0e617f7c53174a8abe0d28a76ac71758e976dc2e1"
+  },
+  {
+    "source": "tests/test_math_answers.py",
+    "destination": "tests/test_math_answers.py",
+    "source_sha256": "a9f43159dbbd641c89824bddecc0114c098d0deb2ecd8067d144e372cfb00c60"
+  },
+  {
+    "source": "tests/test_math_passk.py",
+    "destination": "tests/test_math_passk.py",
+    "source_sha256": "c37e77d8c2e5f0444716f9dde6c4ab0b9585313bbc0f11cf66dadcd6a6829341"
+  },
+  {
+    "source": "tests/test_eval_math_passk_sglang.py",
+    "destination": "tests/test_eval_math_passk_sglang.py",
+    "source_sha256": "356618ae2e9c41e13f020e750c795fdb4d119dbe99ed3a35ba5e743000e3a8c5"
+  },
+  {
+    "source": "tests/test_build_offline_udrl_datasets.py",
+    "destination": "tests/test_build_offline_udrl_datasets.py",
+    "source_sha256": "7fad33b1ce6054cf3f717ed1e4f081bb2dcea2e592cc681d3e382ae754f2200f"
+  },
+  {
+    "source": "tests/test_build_one_correct_per_question_subset.py",
+    "destination": "tests/test_build_one_correct_per_question_subset.py",
+    "source_sha256": "d7aa018c1609294cb9bc2d7988317ab65da96c63b3ba589b7478b2510cf083e7"
+  },
+  {
+    "source": "tests/test_prepare_offline_udrl_outcomes_sft.py",
+    "destination": "tests/test_prepare_offline_udrl_outcomes_sft.py",
+    "source_sha256": "238ded1080f74ab0e0f93303fec13e3feaf78846b416fa694b53ae63865f2d00"
+  },
+  {
+    "source": "tests/test_prepare_offline_udrl_sft.py",
+    "destination": "tests/test_prepare_offline_udrl_sft.py",
+    "source_sha256": "b5721bf5a3436826f976ae1dbfa21ce04e8d8fd91e8865d0fe635c171a8b5bfe"
+  },
+  {
+    "source": "tests/test_offline_udrl_experiment.py",
+    "destination": "tests/test_offline_udrl_experiment.py",
+    "source_sha256": "4068cbb3961338e6730ed3d645f9a1c7edbe11454d59c60c3081a3c3d009cc58"
+  },
+  {
+    "source": "tests/test_checkpoint_retention.py",
+    "destination": "tests/test_checkpoint_retention.py",
+    "source_sha256": "b87172d9b7a563a0b9890ba10409a1bfc15d598e116e2f27e860f12ae17d27e2"
+  },
+  {
+    "source": "tests/test_epoch_frozen_udrl.py",
+    "destination": "tests/test_epoch_frozen_udrl.py",
+    "source_sha256": "81013b1976f015248f83e1223296c985f4b04c6b89fd567769265842e26f7d34"
+  },
+  {
+    "source": "tests/test_held_allocation.py",
+    "destination": "tests/test_held_allocation.py",
+    "source_sha256": "ed04380248fae0adbc52a4fd796cdd778b0ea0e071658a0e95d5e610bd4d2806"
+  },
+  {
+    "source": "tests/test_prepare_online_prompts.py",
+    "destination": "tests/test_prepare_online_prompts.py",
+    "source_sha256": "468586fb8e0643bc11d118d782ea7ebed5f5948fd22a037466e341d8e0cceb4f"
+  },
+  {
+    "source": "tests/test_substep_masking.py",
+    "destination": "tests/test_substep_masking.py",
+    "source_sha256": "01299dfe47710fe250f45f41ead21a92e7103b6c158c143b00e2bad44ca50e81"
+  },
+  {
+    "source": "tests/test_teacher_json.py",
+    "destination": "tests/test_teacher_json.py",
+    "source_sha256": "90c2633f70ce33a709cd6a46dd4941d2b18b8d9f1b4271515a4c169a41e236d1"
+  },
+  {
+    "source": "__init__.py",
+    "destination": "udrl_math/__init__.py",
+    "source_sha256": "d6797759b5283298039210cae1c86e37fb17c9f13b66fa4be2e7e9c0e2598639"
+  },
+  {
+    "source": "common.py",
+    "destination": "udrl_math/common.py",
+    "source_sha256": "e5701ddd885bc0da2cd6f8cbb0bbd58ec73d34edb6e64859ed678a0ce42a2e44"
+  },
+  {
+    "source": "prompts.py",
+    "destination": "udrl_math/prompts.py",
+    "source_sha256": "ba86ba3a51290e5a6e9af0a19d966e1d2d835216984231fc3d296a09909baf30"
+  },
+  {
+    "source": "requirements-miles-runtime-overlay.txt",
+    "destination": "env/requirements-verifier.txt",
+    "source_sha256": "28fa40c481beb2f9062dcabe23a59b1e6204a57c9226f460bdde11fb7e1b39e4"
+  },
+  {
+    "source": "third_party/miles_runtime_udrl_kl/LICENSE",
+    "destination": "vendor/licenses/miles_runtime_udrl_kl.txt",
+    "source_sha256": "bf917707c1e0ffdfe653d63aebc188a48f738f3faad9acc188c346d3618694af"
+  },
+  {
+    "source": "third_party/miles_runtime/LICENSE",
+    "destination": "vendor/licenses/miles_runtime.txt",
+    "source_sha256": "bf917707c1e0ffdfe653d63aebc188a48f738f3faad9acc188c346d3618694af"
+  },
+  {
+    "source": "third_party/miles/miles/backends/megatron_utils/megatron_to_hf/gemma2.py",
+    "destination": "vendor/additions/miles/miles/backends/megatron_utils/megatron_to_hf/gemma2.py",
+    "source_sha256": "80d7add511819098ee2c43c7030c4c21aa09bd0fc3449943da3023b1bacfc5c4"
+  },
+  {
+    "source": "third_party/miles/LICENSE",
+    "destination": "vendor/licenses/miles.txt",
+    "source_sha256": "bf917707c1e0ffdfe653d63aebc188a48f738f3faad9acc188c346d3618694af"
+  },
+  {
+    "source": "third_party/Megatron-LM/LICENSE",
+    "destination": "vendor/licenses/Megatron-LM.txt",
+    "source_sha256": "39f1df137a306d31698db206063f462b69c19e536f012db09a66997ad2cb96f0"
+  },
+  {
+    "source": "third_party/Megatron_runtime/LICENSE",
+    "destination": "vendor/licenses/Megatron_runtime.txt",
+    "source_sha256": "39f1df137a306d31698db206063f462b69c19e536f012db09a66997ad2cb96f0"
+  },
+  {
+    "source": "third_party/sglang_runtime/LICENSE",
+    "destination": "vendor/licenses/sglang_runtime.txt",
+    "source_sha256": "1495e1e757ef4d0925a2350563cf5754bb23c51701a8ec4fb3c5cdcbedae6747"
+  },
+  {
+    "source": "teacher_critique_udrl/pipeline.py",
+    "destination": "teacher_critique_udrl/pipeline.py",
+    "source_sha256": "39ac22c344a3d3319b3f2b774529ae29fd291b78c0e4299da75fe11527ac45dc"
+  },
+  {
+    "source": "teacher_critique_udrl/pipeline_handoff.py",
+    "destination": "teacher_critique_udrl/pipeline_handoff.py",
+    "source_sha256": "21c9745827266c314a82434fdfbfae3b23847cf92bb639d3f940678ceb380689"
+  },
+  {
+    "source": "teacher_critique_udrl/test_pipeline.py",
+    "destination": "teacher_critique_udrl/test_pipeline.py",
+    "source_sha256": "563949158c2c09bbb18aee3312dfb16e20eb2b0c01301ac7ba8ce7e0b7843499"
+  }
+]

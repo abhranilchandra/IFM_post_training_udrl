@@ -1,0 +1,13 @@
+extends: qwen3_1p7b_smoke_base.yaml
+
+run:
+  name: qwen3_1p7b_grpo_udrl_kl_sync_1node_v5_samplemean_verify
+  root: ${STORAGE_ROOT}/runs/smoke/qwen3_1p7b_grpo_udrl_kl_sync_1node_v5_samplemean_verify
+
+objective:
+  kind: grpo_udrl
+  udrl:
+    examples: wrong_only
+    lambda_schedule:
+      mode: constant
+      start: 0.1

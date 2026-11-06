@@ -1,0 +1,25 @@
+extends: qwen3_1p7b_math7500_base.yaml
+
+run:
+  name: qwen3_1p7b_math7500_grpo_kl_fully_async_8node_v2
+  root: ${STORAGE_ROOT}/runs/qwen3_1p7b_math7500_grpo_kl_fully_async_8node_v2
+
+runtime:
+  mode: fully_async
+  nodes: 8
+  time_limit: "08:00:00"
+
+topology:
+  actor_nodes: 1
+  actor_gpus_per_node: 8
+  rollout_nodes: 7
+  rollout_gpus_per_node: 8
+  rollout_gpus: 56
+
+rollout:
+  submission_granularity: sample
+  async_max_concurrent_samples: 1024
+  max_weight_staleness: 1
+
+objective:
+  kind: grpo

@@ -1,0 +1,257 @@
+[
+  {
+    "path": "ifm_miles/build_offline_udrl_datasets.py",
+    "original_ast_sha256": "b5202d972377b9efdba7a9ccf2131b65398ff482ddf5aa08a92c6313db66fb71",
+    "original_file_sha256": "9dbbb45ee5cf9ebfce89a3229b136ac5c9885892f0f03310431265007ccf9d4b"
+  },
+  {
+    "path": "ifm_miles/build_one_correct_per_question_subset.py",
+    "original_ast_sha256": "f76444534fe059f14e28bc0fe0c590414e04d55f1f64b7ed9b4fe06d60c353e4",
+    "original_file_sha256": "7bce232cfe223b24837f1c9926e435922dffaa55c86312abf2f5db7909e1204c"
+  },
+  {
+    "path": "ifm_miles/checkpoint_retention.py",
+    "original_ast_sha256": "fd288dca827bafe6f3f9983f903b23531eb1b12e08eb6a0250bb0890a7ce0ac6",
+    "original_file_sha256": "3fac2afa9cec5b83d83b9fafc3ace3ec336c409f41eb9aae761accc77ea725d2"
+  },
+  {
+    "path": "ifm_miles/collect_math_passk.py",
+    "original_ast_sha256": "ebba59eeeba9d618532fed84a574b79290385f871f7d55c8cb4ec34398c61dc8",
+    "original_file_sha256": "b715c277516c6d1ab64d8e4a2239cdab96edfc2bf40414d759bec877f7805115"
+  },
+  {
+    "path": "ifm_miles/eval_math_passk_sglang.py",
+    "original_ast_sha256": "fa4a3dca7aad7f4456194d4b7e0cf16367d575a0c1260f9ee0c5d90533f5369b",
+    "original_file_sha256": "8f46abf28535a875c17834b8394e8992d0f5a9b77c88c4b5a3950748c8fe8144"
+  },
+  {
+    "path": "ifm_miles/experiments/__init__.py",
+    "original_ast_sha256": "0c97540140a4711c0085091d2d96cde48f65107b9891705fbbf812f4d8e2032c",
+    "original_file_sha256": "ffa6040f69d19ba98eb48ba69a4f5b049782d4423b35040b107f041cccfe761f"
+  },
+  {
+    "path": "ifm_miles/experiments/first_error_no_answer.py",
+    "original_ast_sha256": "a97c87f52de3c8e4187d3bb5167970353a1775245bb06047bdcbd8378620c505",
+    "original_file_sha256": "3bc6534fa11471e9e16d882f66486336e9cf856f5b66bb78dc69d393f4032fe2"
+  },
+  {
+    "path": "ifm_miles/experiments/first_error_splice.py",
+    "original_ast_sha256": "676439344f388004803e54d353cf92d60ffcdb61d41d481604a8ce8c68a99818",
+    "original_file_sha256": "9e1db17b6cfa2b57afce93e82c59e73695364708399e96c06e97f5c8e1609a15"
+  },
+  {
+    "path": "ifm_miles/experiments/first_error_splice_gold_final.py",
+    "original_ast_sha256": "b237307f2c5254e4d5a6a4a20fca851319d08d54a6b4ad5d6b19572b41c9383d",
+    "original_file_sha256": "0a4a7607def254964d91735bba5c3d60318c28a547cc61f2ac6da8c7ca9676cf"
+  },
+  {
+    "path": "ifm_miles/experiments/first_error_splice_gold_solution_final.py",
+    "original_ast_sha256": "b49b12854fe0702b29fb8c2f6f67f25889ad89fdcd3c5d15ed63166d8d5d1c45",
+    "original_file_sha256": "c64b4c8ccbc252171225e1f6f98d061354cbb6944152560f7872a6b8e0c079be"
+  },
+  {
+    "path": "ifm_miles/full_corrected_solution.py",
+    "original_ast_sha256": "f52df314b5be4621609baae76a1a974c50d6f48dde1c6cdbe5894780489497a1",
+    "original_file_sha256": "ac00cf1bbb050ab3050f74cbdafab1ae99893a45d6932e3ab1bf8465a1650dd8"
+  },
+  {
+    "path": "ifm_miles/grpo_udrl.py",
+    "original_ast_sha256": "eb1ece428e6a0c2f38a9b43d0ebcdb06bfb68818e2e1368ff5593d1c9731204b",
+    "original_file_sha256": "64ba11d7acaf08cde5a32cb42b1060ce65c028293d34f199de6c59958d9c654d"
+  },
+  {
+    "path": "ifm_miles/losses.py",
+    "original_ast_sha256": "a9183445ae3f8a1d7d131b328c6dffa39669990cdaea136bb665446812baca29",
+    "original_file_sha256": "967c29a6f241cad1025762d308004591aef477c13504d3255236365f3a84af47"
+  },
+  {
+    "path": "ifm_miles/math_answers.py",
+    "original_ast_sha256": "229e349b439969f3bb9a0add4c5570887364fef84690a704b1758761bb2acc72",
+    "original_file_sha256": "e5db72dd86a68670abf01fdc5e31748aecc202222bb3912943ec1dd960839099"
+  },
+  {
+    "path": "ifm_miles/math_passk.py",
+    "original_ast_sha256": "c5db6dff9edc25287eab92af24cc7627900cec3dcec24f1726506dfc41622a78",
+    "original_file_sha256": "903a9b6b43b6d9ee8b96fcbdfb6d5274bb5e2840ff9555c7eda2d044326c60ab"
+  },
+  {
+    "path": "ifm_miles/mentor_udrl.py",
+    "original_ast_sha256": "cd8e629ab6684f44b2481ef176ed1b0ab2df71699e65490b4b976666d2746cad",
+    "original_file_sha256": "131e24abed39af5254c458fb45a9b2c3a6497e66225eee92dd4e466070ea137c"
+  },
+  {
+    "path": "ifm_miles/mentor_udrl_anchored_schedule.py",
+    "original_ast_sha256": "12ced4ad82c44a6de8629ddcdde52b412c89f2b07e35d4f97594bf8746f8d976",
+    "original_file_sha256": "459aebfb2a53368250731878a3f8796946e162b1876d46c197314c806aff2857"
+  },
+  {
+    "path": "ifm_miles/mentor_udrl_weight_schedule.py",
+    "original_ast_sha256": "63b1efc3db803727ea1adb017be9c38c0df0ad9fed91af1cd2019691c4c3b44e",
+    "original_file_sha256": "185e087c067f3b54e794bcd6654c3fe08201180c709a087271820b862572c0db"
+  },
+  {
+    "path": "ifm_miles/miles_runtime/conversion.py",
+    "original_ast_sha256": "7e2b5c61ba5479b04728da3876f14bd1fdff85be62a689d77b6ddd5cb2959b74",
+    "original_file_sha256": "fbc682e7198de6ed3d66f63d2d4c3fdd460e89358f7fe373342c45a9e8861db9"
+  },
+  {
+    "path": "ifm_miles/miles_runtime/epoch_frozen_udrl.py",
+    "original_ast_sha256": "7af3eece0e56044b99433e5da6507a6224787d5fae286d3b82158c3cf5c1dfa7",
+    "original_file_sha256": "569c548b414830f0c278d033c15f530af7829cd9d697209594f3fb5ac7f751e9"
+  },
+  {
+    "path": "ifm_miles/miles_runtime/generate.py",
+    "original_ast_sha256": "2219f9f47aa4858e4dd5a2833e2f11cfecc154b8c2abedfccc24845be4e8ac85",
+    "original_file_sha256": "aa2e6dbc255af73dd73797039fb487243fbaf51ddd046379bd7be0d480ab1f27"
+  },
+  {
+    "path": "ifm_miles/miles_runtime/hooks.py",
+    "original_ast_sha256": "474c14a82d8165181b260c4c35101f980a5ad28de9b9d734d8d9b24e8cc1e253",
+    "original_file_sha256": "e39da31658754325e44570c0062730098e7e571d9dc58cd93b2a701ce72893d3"
+  },
+  {
+    "path": "ifm_miles/miles_runtime/joint_cache.py",
+    "original_ast_sha256": "ae31fe322e0cb188c6924a17acd77971455aa3947b256e0f5bf09ce191f706d1",
+    "original_file_sha256": "37b68bcaeec23a9a55b25037a4e6668c8d782faae041224b7c1b2046f282bd3d"
+  },
+  {
+    "path": "ifm_miles/miles_runtime/math_verifier.py",
+    "original_ast_sha256": "3bc0b0100b6f99a9d2c0a0ec8cb66f7757c07047516c47683b1c6ff591905703",
+    "original_file_sha256": "5a61cb3fae5f611046facb9ebf1e08d4b25ef49e34b826e2dbbf61dce8f62d6f"
+  },
+  {
+    "path": "ifm_miles/miles_runtime/objectives.py",
+    "original_ast_sha256": "8d5f6e8e4c61560e36ef217eb989d8dcc1a47888d70d3f8bc1242eaec2f9ee2c",
+    "original_file_sha256": "2ec10a3a5adf160f3592ff3ba610d198182fdd168363394bacf586b8d7cd1a65"
+  },
+  {
+    "path": "ifm_miles/miles_runtime/prompts.py",
+    "original_ast_sha256": "c968512ae41b6cad339c32248233d4862fc582ffcf28759a79b54d853d3f9e00",
+    "original_file_sha256": "e533e574f9053e002b2c99124f971e101eb8cf6e675f1e8629102b7f59f51a92"
+  },
+  {
+    "path": "ifm_miles/prepare_offline_udrl_outcomes_sft.py",
+    "original_ast_sha256": "cb7714b87b714ede73f1e9f236623797f6e9b26375046fd86e9f5fb24676680b",
+    "original_file_sha256": "cb675e38893fd045cd4c26d1b4830c2a568e48b989d13f971b582d9d4fa56580"
+  },
+  {
+    "path": "ifm_miles/prepare_offline_udrl_sft.py",
+    "original_ast_sha256": "dc3c2e68c3a91304096e18c1896627e4abdb460265861aad164567191dde7f13",
+    "original_file_sha256": "7ca9ca525636ba148bd2f09b8a444a2d37c43ddd69f9d6573155bb8a72fe4829"
+  },
+  {
+    "path": "ifm_miles/robust_udrl.py",
+    "original_ast_sha256": "1c491dc1842fa7f758e6ad2fe196ba1390f76e5ddacc53e2839f5d88b4530013",
+    "original_file_sha256": "4d941c45af51238b26fb9c2c9b28b0a67f29275986fc65d7136d20fe504cefeb"
+  },
+  {
+    "path": "ifm_miles/rollouts/__init__.py",
+    "original_ast_sha256": "3e5b5e00af1fa998662bd7ba6ac6531c94ad8fae0b78974a0d7640b777d4400c",
+    "original_file_sha256": "2cb1e295c30855528ee4ee8d9818e7dac95aa0b9ab3f87e2c924e2f96b7b34d8"
+  },
+  {
+    "path": "ifm_miles/rollouts/first_error_no_answer_rollout.py",
+    "original_ast_sha256": "cf32e964a9df1ce34e26bba4542915e91f62dfc97d04b3009429f5db7ad40520",
+    "original_file_sha256": "a1274c311adaa0c00ee068408b9a4b9a3037e93268bfd4bb6731a70aaad0d80c"
+  },
+  {
+    "path": "ifm_miles/rollouts/first_error_splice_gold_final_rollout.py",
+    "original_ast_sha256": "333d4962d7b3eb8f918136a79a1ff977f5e38a75841d705b6f301060d5ac0dd3",
+    "original_file_sha256": "ee65599c2b7f5e5afc69daca4c7ed474533153842c19e58a6fb2d30548fc0218"
+  },
+  {
+    "path": "ifm_miles/rollouts/first_error_splice_gold_solution_final_rollout.py",
+    "original_ast_sha256": "69b91d7dacc8370af458bcc846a84b3de87864f691697c3c2c82ea7184b88e98",
+    "original_file_sha256": "b5b5ce2ded17d123070259ceeb395e3889bc5ae7054b469b790dfb83f6363271"
+  },
+  {
+    "path": "ifm_miles/rollouts/first_error_splice_rollout.py",
+    "original_ast_sha256": "289221f5dbd7826e204940e9caf3b4e1405ad697e55adadf847f0ef4029238df",
+    "original_file_sha256": "4a8e783561b2aa750f4b2378f6da6c636d581a68bd2ad82a2c2fcf4ea6b3f4d3"
+  },
+  {
+    "path": "ifm_miles/rollouts/grpo_udrl_persistent_rollout.py",
+    "original_ast_sha256": "431b59a195f12fbb2e118e920d03b6ace57b4620ca88e7c86ce5a40709e72f3a",
+    "original_file_sha256": "ca617469b62c5015abbe87795dd39a08a123200ab4468c4e72f70a7434e36a0a"
+  },
+  {
+    "path": "ifm_miles/rollouts/grpo_udrl_rollout.py",
+    "original_ast_sha256": "9daf4cc12d436d9593123f8c5b2d1bcef3c1516e6316d1099871729b38f2de14",
+    "original_file_sha256": "7021c1f8b328e9b48f949f6527e2d6171258ef259725dce8db84889457d792db"
+  },
+  {
+    "path": "ifm_miles/rollouts/pretokenized_sft_rollout.py",
+    "original_ast_sha256": "95268d296c94eb0b9f3b38ff53770ea1acd0db2fc0d71ce12fc79082d8e10dff",
+    "original_file_sha256": "3b800e2b1d78cdd2f557fd553c84897a48e7f0d3bc15ce5f569695430766f775"
+  },
+  {
+    "path": "ifm_miles/rollouts/robust_grpo_udrl_rollout.py",
+    "original_ast_sha256": "c83c6309cd31f05a29a5980e031c33c6b8076746173865744f8ab8716b0e62aa",
+    "original_file_sha256": "f4f02ef8df764d10f5306725730aa10c06ad4a62891474622e3d92ec05acb189"
+  },
+  {
+    "path": "ifm_miles/rollouts/robust_udrl_only_correct_wrong_rollout.py",
+    "original_ast_sha256": "a485e8b9f7e06f514d2d14639a7062a489df217077a200bceb937fad4050b040",
+    "original_file_sha256": "66bcc79efe144d8a31aa12ded06e356eecd0da4e7039dcd3105be80c78b2e3dd"
+  },
+  {
+    "path": "ifm_miles/rollouts/robust_udrl_only_wrong_rollout.py",
+    "original_ast_sha256": "6490e801f3ad07369d4a1b3549341f793e3856877ac336f5287cc7b01532db7d",
+    "original_file_sha256": "6154a1eec53cf747eab70e6cc8fea72bb0c58fa57277eb9a2748cd137b2b2d9d"
+  },
+  {
+    "path": "ifm_miles/rollouts/safe_math_verify.py",
+    "original_ast_sha256": "d48664b1b3da6b7580693281ac6373624dcb32a022ba95b6d248424b6da4dc31",
+    "original_file_sha256": "d135d2100520dc1130dca408c6f49cfacc1d0450e65c97f3500dca99c1eff984"
+  },
+  {
+    "path": "ifm_miles/rollouts/substep_masked_rollout.py",
+    "original_ast_sha256": "dd7aa1436d1f9284147f32de77afd3088019a744a90f0dea44d832a77bb4a370",
+    "original_file_sha256": "c10e27f423106684ada4f797597922d6ccf26d7362c302cede506c6f0031ceea"
+  },
+  {
+    "path": "ifm_miles/rollouts/udrl_only_correct_wrong_rollout.py",
+    "original_ast_sha256": "d950d0173687f3ff2ad5792cd9b2633e3cd360f9fa7ef09bc049ef6f66c40433",
+    "original_file_sha256": "84b921802d7dd18e211148adb7df661e00bade35d51f1f1627e52a6ee6822c9f"
+  },
+  {
+    "path": "ifm_miles/rollouts/udrl_only_wrong_rollout.py",
+    "original_ast_sha256": "2c887537738eed80096219f0cf33dbd0cefc9727c943c7e2acc20e1d36dbed2a",
+    "original_file_sha256": "d25a4fe967d3a3a22e90f0a67882832c3ceefc3f15e97f912d6e073e15d872a5"
+  },
+  {
+    "path": "ifm_miles/substep_masking.py",
+    "original_ast_sha256": "ee2325c3fe8d4a4acbbd55c03845170e9c75e61217c6cb8e0ea9e369577a47ca",
+    "original_file_sha256": "a9c68c65c472d069e74ee96d730eb16806feee1d933cdf065aedc93afe60e4c4"
+  },
+  {
+    "path": "ifm_miles/summarize_math_passk_shards.py",
+    "original_ast_sha256": "eb4e451dcc4db919d2481ec6ef5dabd1562154dc1e43309574e0cd54815bb2c8",
+    "original_file_sha256": "74be6cf654910b95faaaffa12eb6243dee7452c44fd9b3c90ac94ba2ce8cc836"
+  },
+  {
+    "path": "ifm_miles/udrl_anchored.py",
+    "original_ast_sha256": "ec15b73624ab5b95c88eb5fc378ada19c23486e2ac548819a3405c9146e46053",
+    "original_file_sha256": "087516c32fb98b35384ff0392c0f0a0ac9acf0df83cdbd19e6e0f126feab7cf9"
+  },
+  {
+    "path": "ifm_miles/udrl_only.py",
+    "original_ast_sha256": "eaa93f0eeeeaa52faa21e49ea6023ad0aafb58dd9966d7cd2d2b5ff02507be17",
+    "original_file_sha256": "362216c3088390154a66e80c5c07852110b98485c3cf6e0a8f277da700df370b"
+  },
+  {
+    "path": "teacher_critique_udrl/audit_false_negatives.py",
+    "original_ast_sha256": "8fb1b4bea7b008b40857c0464a4f1887444d658b446cb4b713ca6002da16027d",
+    "original_file_sha256": "dd295dd74c0873a61450a2459f522eff45a2e5a8478124ade761d68683eaa7e2"
+  },
+  {
+    "path": "teacher_critique_udrl/teacher_feedback.py",
+    "original_ast_sha256": "7aa27f90737321a4d716556cd62cbd8ec6bbb6029cb0eda8106bab6c8e5d91a2",
+    "original_file_sha256": "ce86009fc7aa7ec7abeb410566a33c27a4712be06e4897729fd07fc3abddc23d"
+  },
+  {
+    "path": "teacher_critique_udrl/pipeline.py",
+    "original_ast_sha256": "cacf9a8434c1f43aeeb5ff79170175d2209961a2f3e7eec5e31bc4f74fa644d7",
+    "original_file_sha256": "39ac22c344a3d3319b3f2b774529ae29fd291b78c0e4299da75fe11527ac45dc"
+  }
+]

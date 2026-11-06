@@ -1,0 +1,22 @@
+extends: qwen3_1p7b_math7500_base.yaml
+
+run:
+  name: qwen3_1p7b_math7500_grpo_kl_async_pipeline_4node_v2
+  root: ${STORAGE_ROOT}/runs/qwen3_1p7b_math7500_grpo_kl_async_pipeline_4node_v2
+
+runtime:
+  mode: async_pipeline
+  nodes: 4
+
+topology:
+  actor_nodes: 1
+  actor_gpus_per_node: 8
+  rollout_nodes: 3
+  rollout_gpus_per_node: 8
+  rollout_gpus: 24
+
+training:
+  async_behavior_correction: tis
+
+objective:
+  kind: grpo

@@ -1,0 +1,14 @@
+{
+  "note": "Historical sampled datasets are external artifacts. Newly generated files are measured and hashed anew, not forced to these counts.",
+  "math7500_initial_protocol_hash": "338fe2b2eb00ee36836c49d523cb407cf6323b2ac5a8a74a9a758a6666bd717b",
+  "math7500": {
+    "full_correct": {"rows": 92667, "sha256": "1b1ef8f0822533efb7aa9d70de31d03566681090eb878a648be7f1acc5a561e2"},
+    "wrong": {"rows": 1952, "sha256": "8edc2edb9e9c74872b1aa6f78f7f49cb293e2f64ff2596f6d40cef128c878fe8"},
+    "one_correct_per_question": {"rows": 6478, "sha256": "22f8fe2e0ebd0f82acc569d26dff038a40f5dca75c08434a96887b5f3ad0897b"},
+    "selected_correct": {"rows": 1952, "sha256": "cb47f5886cd011af459ef1a400dd7f9b683b43d469cd3ea1d4721aaea5a4e4fb"},
+    "balanced_mixed": {"rows": 3904, "sha256": "e18c8ae00bc4a370c8787dea51ed755a31279a9e7bb34d33f02f2e3cf04134e2"},
+    "full_mixed": {"rows": 94619, "sha256": "e5ae521c5d89595263857157366b6565a2e6f0e4d49022622e3527620d4bd1c1"}
+  },
+  "omnimath_initial_wrong": {"rows": 5916, "sha256": "e51882a283e2dcbc4ab10fcb4c0a3b954a9c01ee9954b72d9301662f38733523"},
+  "omnimath_initial_wrong_after_14_individual_exclusions": {"rows": 5902, "sha256": "738e61bb6890c6bdc8eb60e30b396c033a405ad2fa84f3de5f4b56611233a3b3"}
+}

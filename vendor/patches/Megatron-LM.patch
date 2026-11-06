@@ -1,0 +1,32 @@
+diff --git a/megatron/core/dist_checkpointing/strategies/torch.py b/megatron/core/dist_checkpointing/strategies/torch.py
+index 22794d7e6..ddb03a619 100644
+--- a/megatron/core/dist_checkpointing/strategies/torch.py
++++ b/megatron/core/dist_checkpointing/strategies/torch.py
+@@ -385,6 +385,9 @@ def _replace_sharded_keys_with_state_dict_keys(
+     """Inverse of _replace_state_dict_keys_with_sharded_keys."""
+     recovered_sd = {}
+     for k, tensors in state_dict.items():
++        if isinstance(tensors, io.BytesIO):
++            tensors.seek(0)
++            tensors = torch.load(tensors, map_location="cpu", weights_only=False)
+         assert len(tensors) == len(rename_mapping[k])
+         for ten, recovered_k in zip(tensors, rename_mapping[k]):
+             recovered_sd[recovered_k] = ten
+diff --git a/megatron/core/fusions/fused_softmax.py b/megatron/core/fusions/fused_softmax.py
+index 4eaf112b1..15e4e5133 100644
+--- a/megatron/core/fusions/fused_softmax.py
++++ b/megatron/core/fusions/fused_softmax.py
+@@ -259,7 +259,12 @@ class FusedScaleMaskSoftmax(nn.Module):
+             and attn_batches % 4 == 0  # np * b must be divisor of 4
+         ):
+             if 0 <= sk <= 4096:
+-                batch_per_block = self.get_batch_per_block(sq, sk, b, np)
++                try:
++                    batch_per_block = self.get_batch_per_block(sq, sk, b, np)
++                except ModuleNotFoundError as exc:
++                    if exc.name != 'scaled_masked_softmax_cuda':
++                        raise
++                    return False
+ 
+                 if self.attn_mask_type == AttnMaskType.causal:
+                     if attn_batches % batch_per_block == 0:

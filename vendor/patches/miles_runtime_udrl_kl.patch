@@ -1,0 +1,511 @@
+diff --git a/miles/backends/megatron_utils/actor.py b/miles/backends/megatron_utils/actor.py
+index 04c838e49..a8695bb84 100644
+--- a/miles/backends/megatron_utils/actor.py
++++ b/miles/backends/megatron_utils/actor.py
+@@ -59,7 +59,6 @@ from .parallel import verify_megatron_parallel_state
+ from .replay_utils import register_replay_list_moe
+ from .update_weight.common import named_params_and_buffers
+ from .update_weight.update_weight_from_distributed.broadcast import UpdateWeightFromDistributed
+-from .update_weight.update_weight_from_distributed.p2p import UpdateWeightP2P
+ from .update_weight.update_weight_from_tensor import UpdateWeightFromTensor
+ 
+ if TYPE_CHECKING:
+@@ -261,6 +260,8 @@ class MegatronTrainRayActor(TrainRayActor):
+ 
+                 update_weight_cls = UpdateWeightFromDiskDelta
+             else:
++                from .update_weight.update_weight_from_distributed.p2p import UpdateWeightP2P
++
+                 update_weight_cls = UpdateWeightP2P
+         self.weight_updater = update_weight_cls(
+             self.args,
+@@ -551,6 +552,20 @@ class MegatronTrainRayActor(TrainRayActor):
+                 # because we may need normalize the whole rollout.
+                 compute_advantages_and_returns(self.args, rollout_data)
+                 log_train_advantage_computation_event(rollout_data)
++            elif self.args.use_kl_loss and "ref" in self.weights_backuper.backup_tags:
++                # Custom losses such as UDRL-only can disable advantages while
++                # still using the frozen reference as a KL anchor.
++                self._set_replay_stage("fallthrough")
++                self._switch_model("ref")
++                rollout_data.update(
++                    self.compute_log_prob(
++                        data_iterator,
++                        num_microbatches,
++                        rollout_id=rollout_id,
++                        store_prefix="ref_",
++                    )
++                )
++                self._switch_model("actor")
+ 
+             if self.rollout_data_postprocess is not None:
+                 self.rollout_data_postprocess(self.args)
+diff --git a/miles/backends/megatron_utils/model.py b/miles/backends/megatron_utils/model.py
+index 879b4cde6..ee5e97826 100644
+--- a/miles/backends/megatron_utils/model.py
++++ b/miles/backends/megatron_utils/model.py
+@@ -497,6 +497,7 @@ def train_one_step(
+                 "witness_ids",
+                 "opd_reverse_kl",
+                 "rollout_mask_sums",
++                "metadata",
+             ],
+             args.data_pad_size_multiplier,
+             args.qkv_format,
+@@ -985,7 +986,13 @@ def initialize_model_and_optimizer(
+ 
+     # Megatron checkpoint loads can restore scheduler state directly. In that
+     # case, stepping by the checkpoint iteration here would double-count.
+-    if opt_param_scheduler is not None and not (args.use_checkpoint_opt_param_scheduler and iteration > 0):
++    if opt_param_scheduler is not None and not (
++        iteration > 0
++        and (
++            args.use_checkpoint_opt_param_scheduler
++            or getattr(args, "override_opt_param_scheduler", False)
++        )
++    ):
+         opt_param_scheduler.step(increment=iteration * args.global_batch_size)
+ 
+     return model, optimizer, opt_param_scheduler, iteration
+diff --git a/miles/backends/training_utils/data.py b/miles/backends/training_utils/data.py
+index 1bf6c7436..c3ed677f5 100644
+--- a/miles/backends/training_utils/data.py
++++ b/miles/backends/training_utils/data.py
+@@ -50,9 +50,12 @@ def get_rollout_data(
+     rollout_data["tokens"] = [
+         torch.tensor(t, dtype=torch.long, device=torch.cuda.current_device()) for t in rollout_data["tokens"]
+     ]
+-    rollout_data["loss_masks"] = [
+-        torch.tensor(t, dtype=torch.int, device=torch.cuda.current_device()) for t in rollout_data["loss_masks"]
+-    ]
++    for key in ("loss_masks", "advantage_loss_masks"):
++        if key in rollout_data:
++            rollout_data[key] = [
++                torch.tensor(t, dtype=torch.int, device=torch.cuda.current_device())
++                for t in rollout_data[key]
++            ]
+     if "rollout_mask_sums" in rollout_data:
+         rollout_data["rollout_mask_sums"] = torch.tensor(
+             rollout_data["rollout_mask_sums"], dtype=torch.float32, device=torch.cuda.current_device()
+diff --git a/miles/backends/training_utils/log_utils.py b/miles/backends/training_utils/log_utils.py
+index db15d8984..4a195ba12 100644
+--- a/miles/backends/training_utils/log_utils.py
++++ b/miles/backends/training_utils/log_utils.py
+@@ -209,6 +209,7 @@ def log_rollout_data(rollout_id: int, args: Namespace, rollout_data: RolloutBatc
+                 "step_adapter_names",
+                 "step_adapter_batch_sizes",
+                 "prompt_group_sizes",
++                "local_raw_reward",
+             ]:
+                 continue
+             if isinstance(val, (list, tuple)):
+@@ -242,7 +243,12 @@ def log_rollout_data(rollout_id: int, args: Namespace, rollout_data: RolloutBatc
+                         if rollout_count_share is not None:
+                             count = rollout_count_share
+                     else:
+-                        per_rank_sum = tensor.mean() * cp_size * count
++                        mean_tensor = (
++                            tensor
++                            if tensor.is_floating_point() or tensor.is_complex()
++                            else tensor.float()
++                        )
++                        per_rank_sum = mean_tensor.mean() * cp_size * count
+                     log_dict[key] = (per_rank_sum.item(), count)
+                 else:
+                     # Flatten nested lists (e.g. list of lists from async rollout)
+@@ -329,18 +335,25 @@ def log_rollout_data(rollout_id: int, args: Namespace, rollout_data: RolloutBatc
+                 percentile = {f"p{min(math.ceil(q*100),100)}": p for q, p in zip(quantiles, percentile, strict=True)}
+                 return percentile
+ 
+-            raw_rewards = rollout_data["raw_reward"]
++            raw_rewards = rollout_data.get("local_raw_reward", rollout_data["raw_reward"])
++            if len(raw_rewards) != len(response_lengths):
++                raise ValueError(
++                    "Correct-sample logging requires rank-local rewards aligned with "
++                    f"responses, got rewards={len(raw_rewards)} and responses={len(response_lengths)}."
++                )
+             # Additional metrics for correct cases are calculated separately below.
+             correct_response_lengths = []
+             correct_total_lengths = []
+             correct_loss_masks = []
+             correct_entropy = []
++            log_probs = rollout_data.get("log_probs")
+             for i, raw_reward in enumerate(raw_rewards):
+                 if raw_reward == 1:
+                     correct_response_lengths.append(response_lengths[i])
+                     correct_total_lengths.append(total_lengths[i])
+                     correct_loss_masks.append(loss_masks[i])
+-                    correct_entropy.append(-rollout_data["log_probs"][i])
++                    if log_probs is not None:
++                        correct_entropy.append(-log_probs[i])
+             num_correct_responses = len(correct_total_lengths)
+             rollout_data["correct_response_lengths"] = correct_response_lengths
+             correct_response_length_percentile = quantile(
+@@ -348,15 +361,16 @@ def log_rollout_data(rollout_id: int, args: Namespace, rollout_data: RolloutBatc
+             )
+             for p, val in correct_response_length_percentile.items():
+                 rollout_data[f"correct_length/{p}"] = [val] * num_correct_responses
+-            if len(correct_entropy) > 0:
+-                # per-sample mean over the correct subset, not per-rollout
+-                sum_of_sample_mean = get_sum_of_sample_mean(
+-                    correct_total_lengths, correct_response_lengths, correct_loss_masks, denominators=None
+-                )
+-                correct_entropy = sum_of_sample_mean(torch.cat(correct_entropy, dim=0))
+-                rollout_data["correct_entropy"] = [correct_entropy.item()] * num_correct_responses
+-            else:
+-                rollout_data["correct_entropy"] = [0] * num_correct_responses
++            if log_probs is not None:
++                if len(correct_entropy) > 0:
++                    # per-sample mean over the correct subset, not per-rollout
++                    sum_of_sample_mean = get_sum_of_sample_mean(
++                        correct_total_lengths, correct_response_lengths, correct_loss_masks, denominators=None
++                    )
++                    correct_entropy = sum_of_sample_mean(torch.cat(correct_entropy, dim=0))
++                    rollout_data["correct_entropy"] = [correct_entropy.item()] * num_correct_responses
++                else:
++                    rollout_data["correct_entropy"] = [0] * num_correct_responses
+ 
+ 
+ def log_multi_turn_data(rollout_id: int, args: Namespace, rollout_data: RolloutBatch) -> None:
+diff --git a/miles/backends/training_utils/loss.py b/miles/backends/training_utils/loss.py
+index 2895a0e19..f60d94973 100644
+--- a/miles/backends/training_utils/loss.py
++++ b/miles/backends/training_utils/loss.py
+@@ -55,6 +55,9 @@ def compute_advantages_and_returns(args: Namespace, rollout_data: RolloutBatch)
+     values: None | list[torch.Tensor] = rollout_data.get("values")
+     response_lengths: list[int] = rollout_data.get("response_lengths")
+     loss_masks: list[torch.Tensor] = rollout_data.get("loss_masks")
++    advantage_loss_masks: list[torch.Tensor] = rollout_data.get(
++        "advantage_loss_masks", loss_masks
++    )
+     total_lengths: list[int] = rollout_data.get("total_lengths")
+     max_seq_lens: list[int] | None = rollout_data.get("max_seq_lens", None)
+ 
+@@ -90,7 +93,7 @@ def compute_advantages_and_returns(args: Namespace, rollout_data: RolloutBatch)
+         kl=kl,
+         rewards=rewards,
+         log_probs=log_probs,
+-        loss_masks=loss_masks,
++        loss_masks=advantage_loss_masks,
+         total_lengths=total_lengths,
+         response_lengths=response_lengths,
+         max_seq_lens=max_seq_lens,
+@@ -107,7 +110,14 @@ def compute_advantages_and_returns(args: Namespace, rollout_data: RolloutBatch)
+         )
+ 
+     if args.normalize_advantages:
+-        advantages = normalize_advantages(args, advantages, loss_masks, total_lengths, response_lengths, max_seq_lens)
++        advantages = normalize_advantages(
++            args,
++            advantages,
++            advantage_loss_masks,
++            total_lengths,
++            response_lengths,
++            max_seq_lens,
++        )
+ 
+     rollout_data["advantages"] = advantages
+     rollout_data["returns"] = returns
+diff --git a/miles/backends/training_utils/loss_hub/losses.py b/miles/backends/training_utils/loss_hub/losses.py
+index 0200a200a..266f550a4 100644
+--- a/miles/backends/training_utils/loss_hub/losses.py
++++ b/miles/backends/training_utils/loss_hub/losses.py
+@@ -117,16 +117,20 @@ def policy_loss_function(
+     max_seq_lens = batch.get("max_seq_lens", None)
+     calculate_entropy = args.entropy_coef != 0 or args.observe_training_entropy
+ 
+-    log_probs_and_entropy = get_log_probs_and_entropy(
+-        logits,
+-        args=args,
+-        unconcat_tokens=batch["unconcat_tokens"],
+-        total_lengths=total_lengths,
+-        response_lengths=response_lengths,
+-        with_entropy=calculate_entropy,
+-        entropy_requires_grad=args.entropy_coef != 0,
+-        max_seq_lens=max_seq_lens,
+-    )
++    log_probs_and_entropy = batch.get("_precomputed_log_probs_and_entropy")
++    if log_probs_and_entropy is None:
++        log_probs_and_entropy = get_log_probs_and_entropy(
++            logits,
++            args=args,
++            unconcat_tokens=batch["unconcat_tokens"],
++            total_lengths=total_lengths,
++            response_lengths=response_lengths,
++            with_entropy=calculate_entropy,
++            entropy_requires_grad=args.entropy_coef != 0,
++            max_seq_lens=max_seq_lens,
++        )
++    elif calculate_entropy and "entropy" not in log_probs_and_entropy:
++        raise ValueError("Precomputed policy log probabilities are missing requested entropy")
+ 
+     log_probs = log_probs_and_entropy["log_probs"]
+     train_log_probs_list = log_probs
+diff --git a/miles/ray/rollout/train_data_conversion.py b/miles/ray/rollout/train_data_conversion.py
+index 9d5f5e6bb..3d5fa094a 100644
+--- a/miles/ray/rollout/train_data_conversion.py
++++ b/miles/ray/rollout/train_data_conversion.py
+@@ -16,6 +16,7 @@ logger = logging.getLogger(__name__)
+ ROLLOUT_DATA_TENSOR_DTYPES = {
+     "tokens": "int32",
+     "loss_masks": "int32",
++    "advantage_loss_masks": "int32",
+     "rollout_log_probs": "float32",
+     "teacher_log_probs": "float32",
+     "opd_reverse_kl": "float32",
+@@ -306,6 +307,7 @@ def _package_shards(args, data: dict[str, Any], partitions) -> list[dict[str, An
+             "rewards",
+             "truncated",
+             "loss_masks",
++            "advantage_loss_masks",
+             "round_number",
+             "sample_indices",
+             "rollout_ids",
+@@ -314,6 +316,7 @@ def _package_shards(args, data: dict[str, Any], partitions) -> list[dict[str, An
+             "rollout_routed_experts",
+             "rollout_indexer_topk",
+             "prompt",
++            "metadata",
+             "teacher_log_probs",
+             "opd_reverse_kl",
+             "seq_witness_ids",
+@@ -349,6 +352,11 @@ def process_rollout_data_shard(args, rollout_data):
+     partition = rollout_data.pop("partition")
+     total_lengths = rollout_data["total_lengths"]
+ 
++    # ``raw_reward`` remains batch-global so group-level metrics still have the
++    # complete rollout. Keep a rank-local view for sample-aligned diagnostics.
++    if "raw_reward" in rollout_data:
++        rollout_data["local_raw_reward"] = [rollout_data["raw_reward"][i] for i in partition]
++
+     # save the seqlen of the whole rollout batch
+     Timer().seq_lens = total_lengths
+     rollout_data["total_lengths"] = [total_lengths[i] for i in partition]
+diff --git a/tests/fast/backends/megatron_utils/test_model_initialize.py b/tests/fast/backends/megatron_utils/test_model_initialize.py
+index d3e4ee9f1..2a4223bc6 100644
+--- a/tests/fast/backends/megatron_utils/test_model_initialize.py
++++ b/tests/fast/backends/megatron_utils/test_model_initialize.py
+@@ -187,3 +187,30 @@ def test_initialize_steps_scheduler_when_checkpoint_did_not_restore_it():
+ 
+     assert result == (model, optimizer, opt_param_scheduler, 100)
+     opt_param_scheduler.step.assert_called_once_with(increment=800)
++
++
++def test_initialize_does_not_double_step_overridden_scheduler_restored_from_checkpoint():
++    from miles.backends.megatron_utils.model import initialize_model_and_optimizer
++
++    args = Namespace(
++        use_checkpoint_opt_param_scheduler=False,
++        override_opt_param_scheduler=True,
++        global_batch_size=8,
++    )
++    model = [_FakeModelChunk()]
++    optimizer = object()
++    opt_param_scheduler = MagicMock()
++
++    with ExitStack() as stack:
++        stack.enter_context(
++            patch(
++                "miles.backends.megatron_utils.model.setup_model_and_optimizer",
++                return_value=(model, optimizer, opt_param_scheduler),
++            )
++        )
++        stack.enter_context(patch("miles.backends.megatron_utils.model.load_checkpoint", return_value=(100, 0)))
++        _patch_initialize_side_effects(stack)
++        result = initialize_model_and_optimizer(args)
++
++    assert result == (model, optimizer, opt_param_scheduler, 100)
++    opt_param_scheduler.step.assert_not_called()
+diff --git a/tests/fast/backends/training_utils/test_log_utils_metric_reduction.py b/tests/fast/backends/training_utils/test_log_utils_metric_reduction.py
+index 8bc5b58ad..5f165a1ef 100644
+--- a/tests/fast/backends/training_utils/test_log_utils_metric_reduction.py
++++ b/tests/fast/backends/training_utils/test_log_utils_metric_reduction.py
+@@ -11,6 +11,7 @@ import pytest
+ import torch
+ 
+ from miles.backends.training_utils import log_utils
++from miles.ray.rollout.train_data_conversion import process_rollout_data_shard
+ 
+ 
+ def test_min_max_keys_reduce_to_global_extrema():
+@@ -134,3 +135,141 @@ def test_log_multi_turn_data_passes_explicit_extrema_reductions(monkeypatch):
+     assert captured["metric_name"] == "multi_turn"
+     assert captured["rollout_id"] == 7
+     assert captured["reduction_by_key"] == log_utils._MULTI_TURN_REDUCTION_BY_KEY
++
++
++def test_log_rollout_data_accepts_integer_tensor_list_metrics(monkeypatch):
++    captured = {}
++    parallel_state = SimpleNamespace(
++        tp=SimpleNamespace(rank=0),
++        cp=SimpleNamespace(size=1),
++        intra_dp=SimpleNamespace(size=1),
++        is_pp_last_stage=True,
++    )
++    monkeypatch.setattr(log_utils, "get_parallel_state", lambda: parallel_state)
++    monkeypatch.setattr(
++        log_utils,
++        "gather_log_data",
++        lambda _name, _args, _rollout_id, log_dict: captured.update(log_dict),
++    )
++
++    log_utils.log_rollout_data(
++        rollout_id=0,
++        args=SimpleNamespace(
++            qkv_format="thd",
++            ci_test=False,
++            log_multi_turn=False,
++            log_passrate=False,
++            log_correct_samples=False,
++        ),
++        rollout_data={
++            "tokens": [torch.tensor([1, 2, 3], dtype=torch.int64)],
++            "total_lengths": [3],
++            "response_lengths": [2],
++            "loss_masks": [torch.tensor([1, 1], dtype=torch.int32)],
++            "advantage_loss_masks": [torch.tensor([1, 0], dtype=torch.int32)],
++        },
++    )
++
++    assert captured["advantage_loss_masks"] == pytest.approx((0.5, 1))
++
++
++def test_log_correct_samples_uses_rank_local_raw_rewards(monkeypatch):
++    captured = {}
++    parallel_state = SimpleNamespace(
++        tp=SimpleNamespace(rank=0),
++        cp=SimpleNamespace(size=1),
++        intra_dp=SimpleNamespace(size=1),
++        is_pp_last_stage=True,
++    )
++    monkeypatch.setattr(log_utils, "get_parallel_state", lambda: parallel_state)
++    monkeypatch.setattr(
++        log_utils,
++        "gather_log_data",
++        lambda _name, _args, _rollout_id, log_dict: captured.update(log_dict),
++    )
++    monkeypatch.setattr(
++        log_utils,
++        "get_sum_of_sample_mean",
++        lambda *_args, **_kwargs: lambda tensor: tensor.float().mean(),
++    )
++
++    rollout_data = {
++        "tokens": [torch.tensor([1, 2, 3]), torch.tensor([4, 5, 6])],
++        "total_lengths": [3, 3],
++        "response_lengths": [2, 2],
++        "loss_masks": [torch.tensor([1, 1]), torch.tensor([1, 1])],
++        "log_probs": [torch.tensor([-0.2, -0.3]), torch.tensor([-0.4, -0.5])],
++        "raw_reward": [0, 0, 0, 1, 1, 1, 0, 0],
++        "local_raw_reward": [1, 0],
++    }
++
++    log_utils.log_rollout_data(
++        rollout_id=0,
++        args=SimpleNamespace(
++            qkv_format="thd",
++            ci_test=False,
++            log_multi_turn=False,
++            log_passrate=False,
++            log_correct_samples=True,
++            rollout_max_response_len=8,
++        ),
++        rollout_data=rollout_data,
++    )
++
++    assert rollout_data["correct_response_lengths"] == [2]
++    assert rollout_data["correct_entropy"] == pytest.approx([0.25])
++
++
++def test_log_correct_samples_allows_udrl_only_data_without_policy_log_probs(monkeypatch):
++    captured = {}
++    parallel_state = SimpleNamespace(
++        tp=SimpleNamespace(rank=0),
++        cp=SimpleNamespace(size=1),
++        intra_dp=SimpleNamespace(size=1),
++        is_pp_last_stage=True,
++    )
++    monkeypatch.setattr(log_utils, "get_parallel_state", lambda: parallel_state)
++    monkeypatch.setattr(
++        log_utils,
++        "gather_log_data",
++        lambda _name, _args, _rollout_id, log_dict: captured.update(log_dict),
++    )
++    rollout_data = {
++        "tokens": [torch.tensor([1, 2, 3]), torch.tensor([4, 5, 6])],
++        "total_lengths": [3, 3],
++        "response_lengths": [2, 2],
++        "loss_masks": [torch.tensor([1, 1]), torch.tensor([1, 1])],
++        "raw_reward": [1, 0],
++        "local_raw_reward": [1, 0],
++        "ref_log_probs": [torch.tensor([-0.2, -0.3]), torch.tensor([-0.4, -0.5])],
++    }
++
++    log_utils.log_rollout_data(
++        rollout_id=0,
++        args=SimpleNamespace(
++            qkv_format="thd",
++            ci_test=False,
++            log_multi_turn=False,
++            log_passrate=False,
++            log_correct_samples=True,
++            rollout_max_response_len=8,
++        ),
++        rollout_data=rollout_data,
++    )
++
++    assert rollout_data["correct_response_lengths"] == [2]
++    assert "correct_entropy" not in rollout_data
++
++
++def test_train_side_builds_rank_local_raw_reward_view():
++    rollout_data = {
++        "partition": [2, 0],
++        "total_lengths": [10, 20, 30, 40],
++        "raw_reward": [0.0, 1.0, 1.0, 0.0],
++    }
++
++    processed = process_rollout_data_shard(SimpleNamespace(), rollout_data)
++
++    assert processed["total_lengths"] == [30, 10]
++    assert processed["raw_reward"] == [0.0, 1.0, 1.0, 0.0]
++    assert processed["local_raw_reward"] == [1.0, 0.0]
+diff --git a/tests/fast/ray/rollout/test_train_data_conversion.py b/tests/fast/ray/rollout/test_train_data_conversion.py
+index 90e31e53d..e6f4fb485 100644
+--- a/tests/fast/ray/rollout/test_train_data_conversion.py
++++ b/tests/fast/ray/rollout/test_train_data_conversion.py
+@@ -13,6 +13,7 @@ from miles.ray.rollout.train_data_conversion import (
+     _post_process_rewards,
+     can_schedule_on_rollout_side,
+     convert_samples_to_train_data,
++    process_rollout_data_shard,
+     split_train_data_by_dp,
+     split_train_data_by_dp_raw,
+     split_train_data_by_dp_scheduled_raw,
+@@ -494,6 +495,26 @@ class TestSplitTrainDataByDp:
+             assert p["raw_reward"] == [9.0, 8.0, 7.0, 6.0]
+             assert p["dynamic_global_batch_size"] == 4
+ 
++    def test_train_side_builds_rank_local_raw_reward_view(self):
++        args = make_args(balance_data=False)
++        data = {
++            "tokens": [[1], [2], [3], [4]],
++            "response_lengths": [1, 1, 1, 1],
++            "rewards": [0, 0, 0, 0],
++            "truncated": [0, 0, 0, 0],
++            "loss_masks": [[1]] * 4,
++            "sample_indices": [0, 1, 2, 3],
++            "raw_reward": [9.0, 8.0, 7.0, 6.0],
++        }
++
++        refs = split_train_data_by_dp(args, data, {"dp_size": 2})
++        shard = ray.get(refs[0].inner)
++        partition = list(shard["partition"])
++        processed = process_rollout_data_shard(args, shard)
++
++        assert processed["raw_reward"] == data["raw_reward"]
++        assert processed["local_raw_reward"] == [data["raw_reward"][i] for i in partition]
++
+     def test_partition_indices_form_a_partition(self):
+         """All partition indices together cover [0, N) exactly once."""
+         args = make_args(balance_data=False)

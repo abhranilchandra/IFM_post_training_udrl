@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "udrl-math-experiments"
+version = "1.0.0"
+description = "Reproducible GRPO and online/offline outcome-conditioned UDRL experiments with Miles."
+requires-python = ">=3.11"
+dependencies = ["PyYAML>=6.0", "transformers", "datasets", "safetensors", "huggingface-hub", "numpy"]
+
+[project.optional-dependencies]
+test = ["pytest", "pytest-asyncio", "torch", "math-verify==0.9.0", "latex2sympy2-extended==1.11.0", "antlr4-python3-runtime==4.9.3"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["ifm_miles*", "teacher_critique_udrl*", "ood_eval*", "data_tools*", "udrl_math*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "teacher_critique_udrl"]
+norecursedirs = ["third_party", "artifacts", "data", ".git"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

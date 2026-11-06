@@ -1,0 +1,22 @@
+extends: qwen3_4b_instruct_math7500_base.yaml
+
+run:
+  name: qwen3_4b_instruct_2507_math7500_udrl_correct_kl_sync_4node_a8_r24_b64_g16_v1
+  root: ${STORAGE_ROOT}/runs/qwen3_4b_instruct_2507_math7500_udrl_correct_kl_sync_4node_a8_r24_b64_g16_v1
+
+runtime:
+  container_env:
+    - PYTORCH_CUDA_ALLOC_CONF
+
+training:
+  max_tokens_per_gpu: 20480
+
+objective:
+  kind: udrl_correct
+  udrl:
+    examples: correct_only
+    nll_coefficient: 1.0
+    drop_verification_errors: true
+
+checkpoint:
+  save_interval: 30

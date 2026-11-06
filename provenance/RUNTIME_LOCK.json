@@ -1,0 +1,63 @@
+[
+  {
+    "name": "miles_runtime_udrl_kl",
+    "repository": "https://github.com/radixark/miles.git",
+    "commit": "3a6634f85074d6908a34efb1393ea18aac9c1d1a",
+    "patch": "vendor/patches/miles_runtime_udrl_kl.patch",
+    "patch_sha256": "905cdc04c1e5c6a7125114fbf572ed7382e27795053dee64653c2a68b4c3a918",
+    "additions": []
+  },
+  {
+    "name": "miles_runtime",
+    "repository": "https://github.com/radixark/miles.git",
+    "commit": "3a6634f85074d6908a34efb1393ea18aac9c1d1a",
+    "patch": "vendor/patches/miles_runtime.patch",
+    "patch_sha256": "2532df1fbe235450275c7165392fd43117b4770b7e6308752ac09330ece019a1",
+    "additions": []
+  },
+  {
+    "name": "miles",
+    "repository": "https://github.com/radixark/miles.git",
+    "commit": "c0a26c9b91db2885c5675fa5be3174e4a911b739",
+    "patch": "vendor/patches/miles.patch",
+    "patch_sha256": "13e2a18856b67e06e734a0e0b201a35f3ecf556b4f229fde42ac6555754f07bc",
+    "additions": [
+      "miles/backends/megatron_utils/megatron_to_hf/gemma2.py"
+    ]
+  },
+  {
+    "name": "Megatron-LM",
+    "repository": "https://github.com/radixark/Megatron-LM.git",
+    "commit": "36ceb4fc0462c49e15fd80fd3ef08a852a0672f5",
+    "patch": "vendor/patches/Megatron-LM.patch",
+    "patch_sha256": "f8f19f934ee809efa371ccea8d98d2ffa0115a1df7eb50406c61521876303cc1",
+    "additions": []
+  },
+  {
+    "name": "Megatron_runtime",
+    "repository": "https://github.com/radixark/Megatron-LM.git",
+    "commit": "37f91617b95c1ef4f01fc66210e502572ad97fda",
+    "patch": "vendor/patches/Megatron_runtime.patch",
+    "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "additions": []
+  },
+  {
+    "name": "sglang_runtime",
+    "repository": "https://github.com/sgl-project/sglang.git",
+    "commit": "cb05a44f35a7c9e27e46d74112cc841ca674ef43",
+    "patch": "vendor/patches/sglang_runtime.patch",
+    "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "additions": []
+  },
+  {
+    "name": "miles_legacy",
+    "repository": "https://github.com/LLM360/miles.git",
+    "commit": "8934b52ad65187e4a071e53742295765db97300a",
+    "patch": "vendor/patches/miles_legacy.patch",
+    "patch_sha256": "3ed7746b4d29db117e0c384d182442b94d82643256128b8fff28b453e25f2913",
+    "additions": [
+      "miles/backends/megatron_utils/megatron_to_hf/gemma2.py"
+    ],
+    "purpose": "Older mentor/anchored UDRL APIs; separate from the finalized Miles runtime."
+  }
+]

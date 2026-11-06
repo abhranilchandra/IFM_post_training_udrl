@@ -1,0 +1,11 @@
+extends: qwen3_4b_instruct_grpo_udrl_kl_linear_fullrun_sync_4node.yaml
+
+run:
+  name: qwen3_4b_instruct_2507_math7500_grpo_udrl_kl_linear_full_a8_r24_b64_g16_v2
+  root: ${STORAGE_ROOT}/runs/qwen3_4b_instruct_2507_math7500_grpo_udrl_kl_linear_full_a8_r24_b64_g16_v2
+
+# Never turn an unavailable/failed verifier decision into positive UDRL supervision.
+# GRPO reward fallback remains unchanged to match the completed pure-GRPO control.
+objective:
+  udrl:
+    drop_verification_errors: true

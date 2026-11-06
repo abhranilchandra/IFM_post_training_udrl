@@ -1,0 +1,23 @@
+extends: qwen3_4b_instruct_grpo_sync_4node.yaml
+
+run:
+  name: qwen3_4b_instruct_2507_math7500_grpo_udrl_kl_linear_full_a8_r24_b64_g16_v1
+  root: ${STORAGE_ROOT}/runs/qwen3_4b_instruct_2507_math7500_grpo_udrl_kl_linear_full_a8_r24_b64_g16_v1
+
+objective:
+  kind: grpo_udrl
+  udrl:
+    examples: wrong_only
+    min_target_tokens: 32
+    drop_truncated: true
+    drop_verification_errors: true
+    mask_wrong_terminal_eos: true
+    lambda_schedule:
+      mode: hold_then_linear
+      start: 0.1
+      end: 0.0
+      hold_epochs: 0
+      anneal_epochs: 10
+      # Rollouts are indexed 0..1179. This reaches exactly zero on the final update.
+      hold_rollouts: 0
+      anneal_rollouts: 1179

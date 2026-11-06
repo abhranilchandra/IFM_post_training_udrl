@@ -1,0 +1,301 @@
+diff --git a/miles/backends/megatron_utils/actor.py b/miles/backends/megatron_utils/actor.py
+index 6777e1fa3..a27d3b0e3 100644
+--- a/miles/backends/megatron_utils/actor.py
++++ b/miles/backends/megatron_utils/actor.py
+@@ -40,7 +40,6 @@ from .parallel import verify_megatron_parallel_state
+ from .replay_utils import register_replay_list_moe
+ from .update_weight.common import named_params_and_buffers
+ from .update_weight.update_weight_from_distributed.broadcast import UpdateWeightFromDistributed
+-from .update_weight.update_weight_from_distributed.p2p import UpdateWeightP2P
+ from .update_weight.update_weight_from_tensor import UpdateWeightFromTensor
+ 
+ if TYPE_CHECKING:
+@@ -178,6 +177,8 @@ class MegatronTrainRayActor(TrainRayActor):
+             if self.args.update_weight_transfer_mode == "broadcast":
+                 update_weight_cls = UpdateWeightFromDistributed
+             else:
++                from .update_weight.update_weight_from_distributed.p2p import UpdateWeightP2P
++
+                 update_weight_cls = UpdateWeightP2P
+         self.weight_updater = update_weight_cls(
+             self.args,
+diff --git a/miles/backends/megatron_utils/megatron_to_hf/__init__.py b/miles/backends/megatron_utils/megatron_to_hf/__init__.py
+index 0873e6f8e..e63aad520 100644
+--- a/miles/backends/megatron_utils/megatron_to_hf/__init__.py
++++ b/miles/backends/megatron_utils/megatron_to_hf/__init__.py
+@@ -2,6 +2,7 @@ from .deepseekv3 import convert_deepseekv3_to_hf
+ from .deepseekv4 import convert_deepseekv4_to_hf
+ from .glm4 import convert_glm4_to_hf
+ from .glm4moe import convert_glm4moe_to_hf
++from .gemma2 import convert_gemma2_to_hf
+ from .kimi_vl import convert_kimi_k25_to_hf, convert_kimivl_to_hf
+ from .llama import convert_llama_to_hf
+ from .mimo import convert_mimo_to_hf
+@@ -54,6 +55,8 @@ def _convert_to_hf_core(args, model_name, name, param):
+         converted_named_tensors = convert_deepseekv4_to_hf(args, name, param)
+     elif "llama" in model_name:
+         converted_named_tensors = convert_llama_to_hf(args, name, param)
++    elif "gemma2" in model_name:
++        converted_named_tensors = convert_gemma2_to_hf(args, name, param)
+     elif "mimo" in model_name:
+         converted_named_tensors = convert_mimo_to_hf(args, name, param)
+     elif "kimivl" in model_name:
+diff --git a/miles/backends/megatron_utils/megatron_to_hf/qwen2.py b/miles/backends/megatron_utils/megatron_to_hf/qwen2.py
+index 29e879d19..03e4938de 100644
+--- a/miles/backends/megatron_utils/megatron_to_hf/qwen2.py
++++ b/miles/backends/megatron_utils/megatron_to_hf/qwen2.py
+@@ -63,7 +63,7 @@ def convert_qwen2_to_hf(args, name, param):
+             return [(f"model.layers.{layer_idx}.input_layernorm.weight", param)]
+         elif rest == "mlp.linear_fc1.layer_norm_weight":
+             return [(f"model.layers.{layer_idx}.post_attention_layernorm.weight", param)]
+-        elif rest == "pre_mlp_layernorm.weight":
++        elif rest in {"pre_mlp_layernorm.weight", "post_attention_layernorm.weight"}:
+             return [(f"model.layers.{layer_idx}.post_attention_layernorm.weight", param)]
+ 
+         # qk norm
+diff --git a/miles/backends/megatron_utils/model.py b/miles/backends/megatron_utils/model.py
+index f53096c97..ec3fbd543 100644
+--- a/miles/backends/megatron_utils/model.py
++++ b/miles/backends/megatron_utils/model.py
+@@ -404,6 +404,7 @@ def train_one_step(
+                 "rollout_log_probs",
+                 "max_seq_lens",
+                 "opd_reverse_kl",
++                "metadata",
+             ],
+             args.data_pad_size_multiplier,
+             args.qkv_format,
+diff --git a/miles/backends/megatron_utils/model_provider.py b/miles/backends/megatron_utils/model_provider.py
+index 116675e61..91cdd970e 100644
+--- a/miles/backends/megatron_utils/model_provider.py
++++ b/miles/backends/megatron_utils/model_provider.py
+@@ -98,6 +98,8 @@ def get_model_provider_func(
+         provider.expert_tensor_parallel_size = args.expert_tensor_parallel_size
+         provider.sequence_parallel = args.sequence_parallel
+         provider.context_parallel_size = args.context_parallel_size
++        provider.bf16 = args.bf16
++        provider.fp16 = args.fp16
+         provider.attention_softmax_in_fp32 = args.attention_softmax_in_fp32
+         provider.variable_seq_lengths = args.variable_seq_lengths
+         if hasattr(args, "moe_token_dispatcher_type"):
+@@ -125,7 +127,17 @@ def get_model_provider_func(
+             # caller's pg_collection here, those code paths hit AttributeError.
+             if pg_collection is not None:
+                 provider._pg_collection = pg_collection
+-            return provider.provide(pre_process=pre_process, post_process=post_process, vp_stage=vp_stage)
++            model = provider.provide(pre_process=pre_process, post_process=post_process, vp_stage=vp_stage)
++            # Megatron wraps models via get_model_config(model). Some bridge
++            # providers build an internal TransformerConfig that can lose the
++            # precision overrides copied above, even though args.bf16/fp16 are
++            # already correct. Keep the returned module config aligned with
++            # the active Miles args before Megatron applies Float16Module.
++            if hasattr(model, "config"):
++                model.config.bf16 = args.bf16
++                model.config.fp16 = args.fp16
++                model.config.params_dtype = torch.bfloat16 if args.bf16 else torch.float16 if args.fp16 else torch.float32
++            return model
+ 
+         return wrapped_bridge_provider
+ 
+diff --git a/miles/ray/rollout/train_data_conversion.py b/miles/ray/rollout/train_data_conversion.py
+index 2c4992061..4d35b7e50 100644
+--- a/miles/ray/rollout/train_data_conversion.py
++++ b/miles/ray/rollout/train_data_conversion.py
+@@ -152,6 +152,7 @@ def split_train_data_by_dp(args, data, dp_size):
+             "rollout_routed_experts",
+             "rollout_indexer_topk",
+             "prompt",
++            "metadata",
+             "teacher_log_probs",
+             "weight_versions",
+         ]:
+diff --git a/miles/utils/arguments.py b/miles/utils/arguments.py
+index 05d66f7c5..77732b5c0 100644
+--- a/miles/utils/arguments.py
++++ b/miles/utils/arguments.py
+@@ -2232,6 +2232,10 @@ def miles_validate_args(args):
+             args.offload_train = True
+         if args.offload_rollout is None:
+             args.offload_rollout = True
++        if not hasattr(args, "sglang_enforce_piecewise_cuda_graph"):
++            args.sglang_enforce_piecewise_cuda_graph = False
++        if not hasattr(args, "sglang_disable_piecewise_cuda_graph"):
++            args.sglang_disable_piecewise_cuda_graph = False
+         if args.sglang_enforce_piecewise_cuda_graph:
+             logger.warning("Warning: colocate mode with --sglang-enforce-piecewise-cuda-graph may trigger NVLS OOM.")
+         if not args.sglang_disable_piecewise_cuda_graph:
+diff --git a/miles/utils/chat_template_utils/deepseek_v32.py b/miles/utils/chat_template_utils/deepseek_v32.py
+index d04927e66..01f18d1df 100644
+--- a/miles/utils/chat_template_utils/deepseek_v32.py
++++ b/miles/utils/chat_template_utils/deepseek_v32.py
+@@ -7,9 +7,13 @@ import logging
+ import os
+ from typing import Any
+ 
+-from sglang.srt.entrypoints.openai import encoding_dsv32
+ from sglang.srt.entrypoints.openai.protocol import Tool
+ 
++try:
++    from sglang.srt.entrypoints.openai import encoding_dsv32
++except ImportError:
++    encoding_dsv32 = None
++
+ logger = logging.getLogger(__name__)
+ 
+ _MODEL_TYPE = "deepseek_v32"
+@@ -85,6 +89,8 @@ def render_messages(messages: list[dict[str, Any]], *, tools: list[dict] | None
+     Tool_call ``arguments`` must already be JSON strings; *tools*, if given, are
+     injected into the system message (see ``_inject_tools_into_system``).
+     """
++    if encoding_dsv32 is None:
++        raise ImportError("This sglang installation does not provide encoding_dsv32 for DeepSeek V3.2 chat templates.")
+     encode_config = _build_deepseek_encode_config(kwargs)
+     if tools:
+         messages = _inject_tools_into_system(messages, tools)
+diff --git a/miles/utils/chat_template_utils/deepseek_v4.py b/miles/utils/chat_template_utils/deepseek_v4.py
+index b3a70513f..07c57e2ea 100644
+--- a/miles/utils/chat_template_utils/deepseek_v4.py
++++ b/miles/utils/chat_template_utils/deepseek_v4.py
+@@ -7,9 +7,13 @@ import logging
+ import os
+ from typing import Any
+ 
+-from sglang.srt.entrypoints.openai import encoding_dsv4
+ from sglang.srt.entrypoints.openai.protocol import Tool
+ 
++try:
++    from sglang.srt.entrypoints.openai import encoding_dsv4
++except ImportError:
++    encoding_dsv4 = None
++
+ logger = logging.getLogger(__name__)
+ 
+ _MODEL_TYPE = "deepseek_v4"
+@@ -88,6 +92,8 @@ def render_messages(messages: list[dict[str, Any]], *, tools: list[dict] | None
+     Tool_call ``arguments`` must already be JSON strings; *tools*, if given, are
+     injected into the system message (see ``_inject_tools_into_system``).
+     """
++    if encoding_dsv4 is None:
++        raise ImportError("This sglang installation does not provide encoding_dsv4 for DeepSeek V4 chat templates.")
+     encode_config = _build_deepseek_encode_config(kwargs)
+     if tools:
+         messages = _inject_tools_into_system(messages, tools)
+diff --git a/miles/utils/dumper_utils.py b/miles/utils/dumper_utils.py
+index aea925aa6..93236b511 100644
+--- a/miles/utils/dumper_utils.py
++++ b/miles/utils/dumper_utils.py
+@@ -12,7 +12,41 @@ from typing import Any
+ 
+ import torch
+ import torch.distributed as dist
+-from sglang.srt.debug_utils.dumper import DumperConfig, _get_rank, dumper
++from sglang.srt.debug_utils.dumper import _get_rank, dumper
++
++try:
++    from sglang.srt.debug_utils.dumper import DumperConfig
++except ImportError:
++    @dataclasses.dataclass
++    class DumperConfig:
++        """Compatibility shim for sglang versions without DumperConfig.
++
++        Miles only needs the real config object when dumper mode is enabled.
++        The default training path keeps dumper disabled, but import-time
++        compatibility lets Miles run with newer/older sglang wheels.
++        """
++
++        enable: bool = False
++
++        def __init__(self, **kwargs):
++            self.__dict__.update(kwargs)
++
++        @staticmethod
++        def _kv_pairs_to_dict(raw):
++            if not raw:
++                return {}
++            parsed = {}
++            for item in raw:
++                if "=" not in item:
++                    parsed[item] = True
++                    continue
++                key, value = item.split("=", 1)
++                lowered = value.lower()
++                if lowered in {"true", "false"}:
++                    parsed[key] = lowered == "true"
++                else:
++                    parsed[key] = value
++            return parsed
+ 
+ logger = logging.getLogger(__name__)
+ 
+diff --git a/tools/convert_hf_to_torch_dist.py b/tools/convert_hf_to_torch_dist.py
+index 952c3793c..318880a44 100644
+--- a/tools/convert_hf_to_torch_dist.py
++++ b/tools/convert_hf_to_torch_dist.py
+@@ -10,7 +10,6 @@ from megatron.training.checkpointing import get_checkpoint_name, get_checkpoint_
+ from megatron.training.training import get_model
+ 
+ import miles_plugins.mbridge  # noqa: F401
+-from mbridge import AutoBridge
+ from miles.backends.megatron_utils.arguments import set_default_megatron_args
+ from miles.backends.megatron_utils.initialize import init
+ from miles.backends.megatron_utils.model_provider import get_model_provider_func
+@@ -18,6 +17,39 @@ from miles.utils.logging_utils import configure_logger
+ from miles.utils.memory_utils import print_memory
+ 
+ 
++def patch_mbridge_local_qwen_layernorm_names(bridge):
++    """Let mbridge load raw/local Megatron Qwen checkpoints.
++
++    mbridge's Qwen mapping handles the fused layernorm names used by its own
++    provider. Miles raw/local GPTModel uses standalone layernorm modules, so the
++    HF-to-Megatron conversion needs these aliases.
++    """
++
++    hf_config = getattr(bridge, "hf_config", None)
++    model_type = getattr(hf_config, "model_type", "")
++    if model_type not in {"qwen2", "qwen3"}:
++        return
++
++    other_mapping = dict(getattr(bridge, "_OTHER_MAPPING", {}) or {})
++    other_mapping.setdefault("input_layernorm.weight", ["model.layers.{layer_number}.input_layernorm.weight"])
++    other_mapping.setdefault(
++        "pre_mlp_layernorm.weight",
++        ["model.layers.{layer_number}.post_attention_layernorm.weight"],
++    )
++    other_mapping.setdefault(
++        "post_attention_layernorm.weight",
++        ["model.layers.{layer_number}.post_attention_layernorm.weight"],
++    )
++    bridge._OTHER_MAPPING = other_mapping
++
++    mlp_mapping = dict(getattr(bridge, "_MLP_MAPPING", {}) or {})
++    mlp_mapping.setdefault(
++        "pre_mlp_layernorm.weight",
++        ["model.layers.{layer_number}.post_attention_layernorm.weight"],
++    )
++    bridge._MLP_MAPPING = mlp_mapping
++
++
+ def add_conversion_args(parser):
+     """Add conversion arguments to the parser"""
+     parser.add_argument("--hf-checkpoint", type=str, required=True, help="HuggingFace model path")
+@@ -111,9 +143,17 @@ def main():
+ 
+     # Load model
+     hf_model_path = args.hf_checkpoint
+-    bridge = AutoBridge.from_pretrained(hf_model_path, trust_remote_code=True)
++    if args.megatron_to_hf_mode == "bridge":
++        from megatron.bridge import AutoBridge as MegatronBridgeAutoBridge
++
++        bridge = MegatronBridgeAutoBridge.from_hf_pretrained(hf_model_path, trust_remote_code=True)
++        bridge.load_hf_weights(model, hf_model_path)
++    else:
++        from mbridge import AutoBridge
+ 
+-    bridge.load_weights(model, hf_model_path, memory_efficient=True)
++        bridge = AutoBridge.from_pretrained(hf_model_path, trust_remote_code=True)
++        patch_mbridge_local_qwen_layernorm_names(bridge)
++        bridge.load_weights(model, hf_model_path, memory_efficient=True)
+     print(f"Model loaded: {hf_model_path}")
+ 
+     print_memory("after loading model")

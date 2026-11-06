@@ -1,0 +1,15 @@
+{
+  "training": {
+    "image": "radixark/miles",
+    "oci_digest": "sha256:9b8275d6c676c6cf0d21178601138fdc81a94a46c0fd10fcd7a422521f1544c6",
+    "historical_squashfs_sha256": "51370fdcb969811b15e9f514f97073cdc06d4e76b8794d0e13537c7de541e10a",
+    "historical_filename": "radixark-miles-cu12-9b8275d6.sqsh",
+    "note": "The OCI digest pins content. An independent Enroot import can produce a different SquashFS file hash; record and configure that file's actual hash."
+  },
+  "teacher": {
+    "image": "vllm/vllm-openai",
+    "tag": "v0.33.0",
+    "historical_squashfs_sha256": "2e43678a18fc782a715dd5cc40c7c3d45b264ca91134f28f21a8e1b9304b9d14",
+    "note": "Teacher checkpoint is pinned separately; record the resolved OCI digest when importing this optional image."
+  }
+}

@@ -1,0 +1,5 @@
+# Keep the verifier overlay pure-Python and compatible with the pinned Miles
+# container. SymPy is already provided by the image through PyTorch.
+math-verify==0.9.0
+latex2sympy2-extended==1.11.0
+antlr4-python3-runtime==4.9.3

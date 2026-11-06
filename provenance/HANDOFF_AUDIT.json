@@ -1,0 +1,51 @@
+{
+  "verified_on_utc": "2026-11-05",
+  "scope": "Portable source handoff; no fresh GPU training experiment was launched from this repository.",
+  "families": {
+    "grpo": ["scripts/train/run_grpo.sh"],
+    "online_udrl_wrong_correct_mixed_and_batch_variants": ["scripts/train/run_udrl_only.sh", "configs/experiments"],
+    "grpo_annealed_online_udrl": ["scripts/train/run_grpo_annealed_udrl.sh"],
+    "fixed_offline_udrl": ["scripts/train/run_offline_udrl_wrong_only.sh", "scripts/train/run_offline_udrl_correct_only.sh", "scripts/train/run_offline_udrl_balanced_mixed.sh", "scripts/train/run_offline_udrl_full_mixed.sh"],
+    "iterative_offline_udrl": ["scripts/train/run_offline_udrl_iterative_wrong.sh", "scripts/train/run_offline_udrl_iterative_correct.sh", "scripts/train/run_offline_udrl_iterative_mixed.sh"],
+    "joint_grpo_offline_iterative_udrl": ["scripts/train/run_joint_grpo_offline_udrl.sh"],
+    "alternating_both_orders": ["scripts/train/run_alternating_grpo_udrl.sh"],
+    "udrl_to_grpo_warmstarts": ["scripts/train/run_grpo.sh", "tools/checkpoint_view.py", "provenance/WARMSTART_EXPERIMENTS.json"],
+    "teacher_critique_iterative_udrl": ["scripts/train/run_teacher_critique_udrl.sh", "teacher_critique_udrl/pipeline.py"],
+    "ordinary_gold_sft_without_outcome_tag": ["scripts/train/run_gold_sft.sh", "ifm_miles/prepare_gold_sft.py"]
+  },
+  "coverage": {
+    "standalone_training_entry_points": 14,
+    "all_bash_entry_points": 27,
+    "replication_profiles": 28,
+    "original_algorithm_ast_identities": 51,
+    "runtime_reconstructions": 7,
+    "locked_gold_splits": 4,
+    "dataset_distribution": "Code-only Git handoff: all four benchmark JSONL files are excluded and shared separately; local copies were verified against DATASET_LOCK.json.",
+    "omnimath_raw_to_split_reconstruction": "Both train and held-out outputs reproduce the locked SHA-256 values.",
+    "evaluation": "Train/held-out pass@1/2/4/8/16, six pinned OOD sets, standard and 16k token caps. Reporting defaults to math_verify plus an LLM final-answer fallback for rejected samples; math-only reporting remains selectable.",
+    "portability": "No original server paths in executable sources, launchers or configuration files.",
+    "plotting_and_paper_sources": "Excluded."
+  },
+  "tests": {
+    "portable_cpu": {"passed": 251, "skipped": 1, "command": "python -m pytest -q"},
+    "finalized_runtime_cpu": {"passed": 26, "skipped": 4, "command": "python -m pytest -q --runtime-tests=finalized tests/test_miles_runtime_udrl.py"},
+    "legacy_runtime_cpu": {"passed": 24, "skipped": 0, "command": "python -m pytest -q --runtime-tests=legacy tests/test_grpo_udrl.py tests/test_mentor_udrl_weight_schedule.py tests/test_robust_udrl.py tests/test_udrl_only.py"},
+    "skip_reason": "Optional tokenizer/archived-source inputs were absent; a real Qwen4B tokenizer was supplied for the frozen-cache prompt test.",
+    "full_image_model_artifact_suite": "Not counted as passed; requires configured historical model weights/checkpoint roots and image via --artifact-tests.",
+    "syntax": "All bash files parse, Python sources parse, and Ruff E9/F821/F822/F823 checks pass."
+  },
+  "llm_judge_change": {
+    "module": "ifm_miles/eval_llm_judge.py",
+    "providers": ["OpenAI API", "Hugging Face open-weight model through a separate OpenAI-compatible server"],
+    "credentials": "Environment variables only; .env.example contains placeholders.",
+    "grading": "Only symbolically rejected samples are judged. Raw grades and denominators are preserved; successful judge decisions are cached.",
+    "training": "Rewards, rollout filtering, optimizer logic, UDRL data and frozen caches are unchanged.",
+    "validation": "Mocked API contract/failure/resume tests and both grading modes tested across all launchers. No paid API request, model serving or new evaluation job was started."
+  },
+  "limits": [
+    "Exact historical stochastic rollouts, teacher text, and trained weights remain external artifacts.",
+    "Original raw-download revisions for the two MATH files were not recorded; separately shared normalized bytes are authoritative.",
+    "The teacher image historical OCI digest was not recorded; its version and historical SquashFS hash are retained.",
+    "CPU checks do not establish fresh end-to-end GPU training performance."
+  ]
+}

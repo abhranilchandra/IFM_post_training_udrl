@@ -1,0 +1,8 @@
+# Preserve checksum-locked artifacts exactly, including on Windows checkouts.
+data/benchmarks/*.jsonl -text
+vendor/patches/*.patch -text -whitespace
+vendor/licenses/*.txt -text -whitespace
+*.sh text eol=lf
+*.py text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf

@@ -1,0 +1,52 @@
+extends: qwen3_4b_instruct_math7500_base.yaml
+
+run:
+  name: qwen3_4b_instruct_2507_math7500_grpo_kl_replay_to825_lowprio_v1
+  root: ${STORAGE_ROOT}/runs/qwen3_4b_instruct_2507_math7500_grpo_kl_replay_to825_lowprio_v1
+
+runtime:
+  nodes: 1
+  gpus_per_node: 8
+  cpus_per_node: 64
+  partition: lowprio
+  qos: lowprio
+  account: iq
+  exclusive: false
+  requeue: true
+  time_limit: "1-00:00:00"
+  train_only_replay: true
+
+topology:
+  actor_nodes: 1
+  actor_gpus_per_node: 8
+  rollout_nodes: 1
+  rollout_gpus_per_node: 8
+  rollout_gpus: 8
+  rollout_gpus_per_engine: 1
+
+training:
+  num_epochs: 10
+  # Stop at original rollout_id=825. Keep the original 1,180-rollout LR
+  # horizon explicitly below so this checkpoint sees the same LR sequence.
+  num_rollouts: 826
+
+checkpoint:
+  resume: auto
+  save_interval: 118
+  retain_resumable: 2
+
+logging:
+  wandb: true
+  wandb_mode: online
+  wandb_project: ifm-miles
+  wandb_key_file: ~/.wandb_api_key
+  dump_details: false
+  custom_rollout_jsonl: false
+  gpu_telemetry_interval_seconds: 1
+
+extra_miles_args:
+  - --log-correct-samples
+  - --load-debug-rollout-data
+  - ${STORAGE_ROOT}/runs/qwen3_4b_instruct_2507_math7500_grpo_kl_sync_4node_a8_r24_b64_g16_v1/dump/rollout_data/{rollout_id}.pt
+  - --lr-decay-iters
+  - "4720"
